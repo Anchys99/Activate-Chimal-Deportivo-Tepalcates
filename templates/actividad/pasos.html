@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Contador de pasos{% endblock %}
+{% block content %}
+<h1>Registro de pasos</h1>
+<form method="post" class="tarjeta formulario">
+<label for="cantidad">Cantidad de pasos</label><input id="cantidad" name="cantidad" type="number" min="0" required>
+<button>Calcular</button>
+</form>
+{% if total is not none %}<p class="tarjeta">Pasos registrados en este cálculo: <strong>{{ total }}</strong></p>{% endif %}
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Retos{% endblock %}
+{% block content %}
+<h1>Retos</h1>
+{% for reto in retos %}<article class="tarjeta"><h2>{{ reto.nombre }}</h2><p>{{ reto.descripcion }}</p></article>{% endfor %}
+{% endblock %}

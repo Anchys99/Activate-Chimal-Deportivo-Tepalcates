@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Comunidad{% endblock %}
+{% block content %}
+<h1>Comunidad</h1>
+<form method="post" class="tarjeta formulario">
+<label for="texto">Comparte un mensaje</label><textarea id="texto" name="texto" rows="3" maxlength="500" required></textarea>
+<button>Publicar</button>
+</form>
+<h2>Publicaciones</h2>
+{% for p in publicaciones %}<article class="tarjeta"><strong>{{ p.autor }}</strong><p>{{ p.texto }}</p></article>
+{% else %}<p>Aún no hay publicaciones.</p>{% endfor %}
+{% endblock %}

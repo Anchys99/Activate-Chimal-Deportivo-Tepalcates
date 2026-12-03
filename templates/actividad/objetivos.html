@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Objetivos{% endblock %}
+{% block content %}
+<h1>Mis objetivos</h1>
+<form method="post" class="tarjeta formulario">
+<label for="objetivo">Escribe un objetivo personal</label><input id="objetivo" name="objetivo" maxlength="120" required>
+<button>Registrar objetivo</button>
+</form>
+{% endblock %}

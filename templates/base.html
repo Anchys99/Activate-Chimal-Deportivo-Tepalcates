@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Activate Chimal{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+<header class="encabezado">
+  <a class="marca" href="/">ACTIVATE CHIMAL</a>
+  <nav>
+    <a href="{{ url_for('actividad.inicio') }}">Actividad</a>
+    <a href="{{ url_for('novedades.inicio') }}">Novedades</a>
+    <a href="{{ url_for('estadisticas.inicio') }}">Estadísticas</a>
+    <a href="{{ url_for('comunidad.inicio') }}">Comunidad</a>
+    <a href="{{ url_for('avatar.inicio') }}">Avatar</a>
+    <a href="{{ url_for('informacion.inicio') }}">Información</a>
+  </nav>
+</header>
+<main class="contenedor">
+  {% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% for categoria, mensaje in mensajes %}
+      <p class="alerta {{ categoria }}">{{ mensaje }}</p>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Activate Chimal · Mantente activo</footer>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

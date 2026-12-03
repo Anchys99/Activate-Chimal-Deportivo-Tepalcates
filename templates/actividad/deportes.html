@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Deportes{% endblock %}
+{% block content %}
+<h1>Deportes</h1>
+<form method="post" class="tarjeta formulario">
+<label for="deporte">Selecciona una actividad</label>
+<select id="deporte" name="deporte">{% for d in deportes %}<option>{{ d }}</option>{% endfor %}</select>
+<button>Guardar selección</button>
+</form>
+{% endblock %}

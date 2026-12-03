@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Mi avatar{% endblock %}
+{% block content %}
+<h1>Personaliza tu avatar</h1>
+<form method="post" class="tarjeta formulario">
+<label for="cabello">Cabello</label><select name="cabello" id="cabello"><option>Corto</option><option>Largo</option><option>Rizado</option><option>Ondulado</option></select>
+<label for="color">Color</label><select name="color" id="color"><option>Azul</option><option>Verde</option><option>Morado</option><option>Rojo</option></select>
+<label for="accesorio">Accesorio</label><select name="accesorio" id="accesorio"><option>Ninguno</option><option>Gorra</option><option>Lentes</option><option>Diadema</option></select>
+<button>Guardar selección</button>
+</form>
+{% if seleccion %}<p class="tarjeta">Tu selección: {{ seleccion }}</p>{% endif %}
+{% endblock %}

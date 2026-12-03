@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Actividad{% endblock %}
+{% block content %}
+<h1>Mi actividad</h1><p>Elige una sección para comenzar.</p>
+<div class="rejilla">
+<a class="tarjeta" href="{{ url_for('actividad.deportes') }}">Deportes</a>
+<a class="tarjeta" href="{{ url_for('actividad.objetivos') }}">Objetivos</a>
+<a class="tarjeta" href="{{ url_for('actividad.retos') }}">Retos</a>
+<a class="tarjeta" href="{{ url_for('actividad.pasos') }}">Pasos</a>
+</div>
+{% endblock %}

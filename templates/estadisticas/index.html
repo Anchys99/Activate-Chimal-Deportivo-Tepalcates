@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Estadísticas{% endblock %}
+{% block content %}
+<h1>Mis estadísticas</h1><div class="rejilla">
+<div class="tarjeta"><h2>{{ resumen.actividades }}</h2><p>Actividades</p></div>
+<div class="tarjeta"><h2>{{ resumen.minutos }}</h2><p>Minutos activos</p></div>
+<div class="tarjeta"><h2>{{ resumen.pasos }}</h2><p>Pasos</p></div>
+<div class="tarjeta"><h2>{{ resumen.objetivos }}</h2><p>Objetivos</p></div>
+</div><p class="nota">Los valores son de demostración hasta conectarlos con la base de datos.</p>
+{% endblock %}

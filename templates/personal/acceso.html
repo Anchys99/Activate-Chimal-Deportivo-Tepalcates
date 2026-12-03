@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Acceso personal{% endblock %}
+{% block content %}
+<h1>Acceso personal</h1>
+<form method="post" class="tarjeta formulario">
+<label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" required>
+<button type="submit">Continuar</button>
+</form>
+{% endblock %}

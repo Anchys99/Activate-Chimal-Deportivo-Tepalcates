@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Novedades | Activate Chimal{% endblock %}
+{% block content %}
+<h1>Novedades</h1><p>Noticias y avisos de Activate Chimal.</p>
+{% for item in novedades %}
+<article class="tarjeta"><small>{{ item.fecha }}</small><h2>{{ item.titulo }}</h2><p>{{ item.texto }}</p></article>
+{% else %}<p>Aún no hay novedades.</p>{% endfor %}
+{% endblock %}

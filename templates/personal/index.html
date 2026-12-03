@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Mi espacio{% endblock %}
+{% block content %}
+<h1>Mi espacio personal</h1>
+<p>Bienvenido, {{ usuario }}.</p>
+<div class="rejilla">
+<a class="tarjeta" href="{{ url_for('actividad.inicio') }}">Mis actividades</a>
+<a class="tarjeta" href="{{ url_for('estadisticas.inicio') }}">Mis estadísticas</a>
+<a class="tarjeta" href="{{ url_for('personal.novedades_admin') }}">Administrar novedades</a>
+</div>
+{% endblock %}
