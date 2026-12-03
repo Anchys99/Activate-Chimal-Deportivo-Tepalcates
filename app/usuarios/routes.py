@@ -101,6 +101,7 @@ def editar_perfil():
         usuario.apellidos = form.apellidos.data.strip()
         usuario.correo = form.correo.data.strip().lower()
         usuario.edad = form.edad.data
+        usuario.sexo = form.sexo.data
         usuario.peso = form.peso.data
         usuario.estatura = form.estatura.data
         usuario.frecuencia = form.frecuencia.data
@@ -142,7 +143,7 @@ def registro():
             nombre=form.nombre.data.strip(), apellidos=form.apellidos.data.strip(),
             correo=form.correo.data.strip().lower(),
             contraseña=generate_password_hash(form.contrasena.data),
-            edad=form.edad.data, peso=form.peso.data, estatura=form.estatura.data,
+            edad=form.edad.data, sexo=form.sexo.data, peso=form.peso.data, estatura=form.estatura.data,
             objetivo=form.objetivo.data, frecuencia=form.frecuencia.data)
         db.session.add(nuevo)
         db.session.commit()

@@ -1,6 +1,6 @@
-{# Panel principal del usuario: avatar, resumen del día, accesos rápidos #}
+{# Panel principal: avatar, foto del deportivo, resumen del día y accesos rápidos #}
 {% extends "base.html" %}
-{% from "components/campos.html" import barra %}
+{% from "components/campos.html" import barra, foto %}
 {% block titulo %}Inicio{% endblock %}
 {% block contenido %}
 
@@ -9,61 +9,73 @@
   <canvas class="avatar avatar-hero" width="300" height="400"
           data-avatar="{{ avatar_json }}" data-avatar-propio="1"></canvas>
   <div>
-    <p style="opacity:.8;margin:0">¡Hola!</p>
-    <h1 style="color:var(--crema)">{{ nombre }}</h1>
-    <a class="btn chico" style="background:var(--crema);color:var(--vino);border-color:var(--crema)" href="/avatar/">Personalizar avatar</a>
+    <p style="opacity:.85;margin:0">¡Hola!</p>
+    <h1>{{ nombre }}</h1>
+    <a class="btn dorado chico" href="/avatar/">Personalizar avatar</a>
   </div>
 </section>
 
-{# Cita introductoria (fuente oficial de la Secretaría de Salud) #}
+{# Espacio para la foto principal del deportivo: static/img/deportivo/portada.jpg #}
+{{ foto('deportivo/portada', 'Foto del deportivo', 'hero', 'Muévete a tu ritmo') }}
+
 <blockquote class="cita">
   “{{ cita.texto }}”
   <footer>{{ cita.autor }} · <a class="ref" href="/informacion/prevencion#f{{ cita.fuente }}">[{{ cita.fuente }}]</a></footer>
 </blockquote>
 
-<h2>Tu día</h2>
-<div class="rejilla-3">
-  <div class="tarjeta dato"><b>{{ porcentaje_reto }}%</b><small>Reto diario</small></div>
-  <div class="tarjeta dato"><b>{{ pasos }}</b><small>de {{ meta_pasos }} pasos</small></div>
-  <div class="tarjeta dato"><b>{{ minutos_hoy }}</b><small>min de actividad</small></div>
-</div>
-<div class="fila-progreso">
-  <div class="fila-entre"><span>Reto diario</span><span>{{ porcentaje_reto }}%</span></div>
-  {{ barra(porcentaje_reto) }}
-</div>
-<div class="fila-progreso">
-  <div class="fila-entre"><span>Pasos</span><span>{{ porcentaje_pasos }}%</span></div>
-  {{ barra(porcentaje_pasos) }}
-</div>
+<div class="dos-col">
+  <section>
+    <h2 style="margin-top:0">Tu día</h2>
+    <div class="rejilla-3">
+      <div class="tarjeta dato"><b>{{ porcentaje_reto }}%</b><small>Reto diario</small></div>
+      <div class="tarjeta dato"><b>{{ pasos }}</b><small>de {{ meta_pasos }} pasos</small></div>
+      <div class="tarjeta dato"><b>{{ minutos_hoy }}</b><small>min de actividad</small></div>
+    </div>
+    <div class="fila-progreso">
+      <div class="fila-entre"><span>Reto diario</span><span>{{ porcentaje_reto }}%</span></div>
+      {{ barra(porcentaje_reto) }}
+    </div>
+    <div class="fila-progreso">
+      <div class="fila-entre"><span>Pasos</span><span>{{ porcentaje_pasos }}%</span></div>
+      {{ barra(porcentaje_pasos) }}
+    </div>
+    <div class="fila" style="margin:1rem 0">
+      <a class="btn" href="/usuarios/seleccionar-actividad">Registrar actividad</a>
+      <a class="btn sec" href="/actividad/pasos">Sumar pasos</a>
+      <a class="btn sec" href="/actividad/reto">Reto diario</a>
+    </div>
 
-<div class="fila" style="margin:1rem 0">
-  <a class="btn" href="/usuarios/seleccionar-actividad">Registrar actividad</a>
-  <a class="btn sec" href="/actividad/pasos">Sumar pasos</a>
-  <a class="btn sec" href="/actividad/reto">Reto diario</a>
-</div>
+    <a class="tarjeta fila elevar" href="/informacion/vida-saludable" style="text-decoration:none;color:inherit;flex-wrap:nowrap">
+      <svg class="icono" style="width:34px;height:34px;color:var(--guinda)"><use href="#i-corazon"/></svg>
+      <span><b>Guía de vida saludable</b><br><span class="suave">Beneficios y hábitos con fuentes oficiales</span></span>
+    </a>
+  </section>
 
-<h2>Últimas actividades</h2>
-<div class="tarjeta">
-  {% if historial %}
-  <ul class="lista">
-    {% for a in historial %}
-    <li>
-      <span><b>{{ a.actividad }}</b><br><span class="suave">{{ areas[area_de(a.actividad)].nombre }} · {{ a.fecha.strftime('%d/%m %H:%M') }}</span></span>
-      <span class="etiqueta">{{ a.tiempo }} min</span>
-    </li>
+  <section>
+    <h2 style="margin-top:0">Últimas actividades</h2>
+    <div class="tarjeta">
+      {% if historial %}
+      <ul class="lista">
+        {% for a in historial %}
+        <li>
+          <span><b>{{ a.actividad }}</b><br><span class="suave">{{ areas[area_de(a.actividad)].nombre }} · {{ a.fecha.strftime('%d/%m %H:%M') }}</span></span>
+          <span class="etiqueta">{{ a.tiempo }} min</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="suave centrado">Aún no registras actividades. ¡Empieza hoy!</p>
+      {% endif %}
+    </div>
+
+    {% if novedades %}
+    <h2>Novedades deportivas</h2>
+    {% for n in novedades %}
+    <a href="/novedades/" style="text-decoration:none;color:inherit">
+      <div class="tarjeta elevar"><span class="etiqueta">{{ n.tipo }}</span> <b>{{ n.titulo }}</b></div>
+    </a>
     {% endfor %}
-  </ul>
-  {% else %}
-  <p class="suave centrado">Aún no registras actividades. ¡Empieza hoy!</p>
-  {% endif %}
+    {% endif %}
+  </section>
 </div>
-
-{% if novedades %}
-<h2>Novedades deportivas</h2>
-{% for n in novedades %}
-<a href="/novedades/" style="text-decoration:none;color:inherit">
-  <div class="tarjeta"><span class="etiqueta">{{ n.tipo }}</span> <b>{{ n.titulo }}</b></div>
-</a>
-{% endfor %}
-{% endif %}
 {% endblock %}

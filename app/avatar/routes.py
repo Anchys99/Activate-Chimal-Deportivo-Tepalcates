@@ -14,7 +14,7 @@ def editor():
     return render_template(
         "avatar/avatar.html",
         opciones=OPCIONES,
-        actual=cargar_configuracion(usuario.id),
+        actual=cargar_configuracion(usuario.id, usuario.sexo),
     )
 
 

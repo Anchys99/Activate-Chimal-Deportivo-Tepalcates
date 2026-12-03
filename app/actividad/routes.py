@@ -29,7 +29,7 @@ def detalle_deporte(clave):
     if deporte is None:
         return redirect("/actividad/deportes")
     return render_template("actividad/deportes.html", deportes=listar_deportes(),
-                           areas=AREAS, deporte=deporte)
+                           areas=AREAS, deporte=deporte, clave=clave)
 
 
 # ---------- Objetivos (Función 6) ----------

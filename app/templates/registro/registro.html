@@ -11,8 +11,12 @@
   {{ campo(form.nombre, autocomplete="given-name") }}
   {{ campo(form.apellidos, autocomplete="family-name") }}
   {{ campo(form.correo, type="email", autocomplete="email") }}
-  <div class="rejilla-3">
-    {{ campo(form.edad) }}
+  {# Edad y sexo (femenino, masculino o neutro) #}
+  <div class="rejilla">
+    {{ campo(form.edad, min="1", max="100", inputmode="numeric") }}
+    {{ campo(form.sexo) }}
+  </div>
+  <div class="rejilla">
     {{ campo(form.peso) }}
     {{ campo(form.estatura) }}
   </div>

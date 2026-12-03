@@ -24,6 +24,7 @@ class Usuario(db.Model):
     estatura = db.Column(db.Float, nullable=True)            # metros
     objetivo = db.Column(db.String(200), nullable=True)      # clave: bajar_peso, ganar_masa, mantenerse_activo
     frecuencia = db.Column(db.String(10), default="media", nullable=False)  # baja / media / alta
+    sexo = db.Column(db.String(10), default="neutro", nullable=False)       # femenino / masculino / neutro
     creado = db.Column(db.DateTime, default=ahora, nullable=False)
 
 

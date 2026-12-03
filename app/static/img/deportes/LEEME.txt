@@ -1,0 +1,11 @@
+IMÁGENES DE LOS DEPORTES
+========================
+Copia aquí una foto por deporte con EXACTAMENTE estos nombres (.jpg, .jpeg, .png o .webp).
+Tamaño sugerido: 1200 x 900 px (menos de 500 KB cada una).
+
+  futbol.jpg
+  basquetbol.jpg
+  tenis.jpg
+  natacion.jpg
+  voleibol.jpg
+  futbol_americano.jpg

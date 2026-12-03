@@ -4,7 +4,7 @@ import json
 from flask import render_template
 from sqlalchemy import func
 
-from app.avatar.opciones import PREDETERMINADO, validar
+from app.avatar.opciones import PREDETERMINADO, predeterminado_para, validar
 from app.extensions import db
 from app.models import Actividad, Avatar, Pasos, ProgresoReto, Usuario
 from app.utilidades import login_requerido, usuario_actual
@@ -42,7 +42,7 @@ def clasificacion():
             "id": u.id, "nombre": f"{u.nombre} {u.apellidos[:1]}.",
             "minutos": m, "pasos": p, "repeticiones": r,
             "puntos": m + p // 100 + r // 10,
-            "avatar": avatares.get(u.id, PREDETERMINADO),
+            "avatar": avatares.get(u.id) or predeterminado_para(u.sexo),
         })
 
     filas.sort(key=lambda f: (-f["puntos"], f["nombre"]))

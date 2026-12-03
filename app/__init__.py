@@ -6,6 +6,7 @@ registra los blueprints (un módulo por área de la lista de funciones)
 y prepara los datos que todas las plantillas necesitan.
 """
 import json
+import os
 
 from flask import Flask, redirect, render_template, session
 
@@ -56,12 +57,27 @@ def create_app():
         from .utilidades import usuario_actual
 
         usuario = usuario_actual()
-        configuracion = cargar_configuracion(usuario.id if usuario else None)
+        configuracion = cargar_configuracion(usuario.id if usuario else None, usuario.sexo if usuario else None)
         return {
             "usuario_sesion": usuario,
             "avatar_json": json.dumps(configuracion),
             "yei": session.pop("yei", False),   # se consume al mostrarse una vez
         }
+
+    # --- Imágenes opcionales (deportivo y deportes) ---
+    @app.template_global()
+    def imagen_de(base):
+        """
+        Busca static/img/<base>.(jpg|jpeg|png|webp) y devuelve su ruta relativa.
+        Devuelve None si el archivo no existe: la plantilla muestra entonces un
+        espacio reservado para que pongas la imagen sin tocar el código.
+        """
+        if not base or ".." in base or base.startswith("/"):
+            return None
+        for extension in ("jpg", "jpeg", "png", "webp"):
+            if os.path.isfile(os.path.join(app.static_folder, "img", f"{base}.{extension}")):
+                return f"img/{base}.{extension}"
+        return None
 
     # --- Errores amigables ---
     @app.errorhandler(404)

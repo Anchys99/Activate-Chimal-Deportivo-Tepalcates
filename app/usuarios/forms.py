@@ -9,6 +9,10 @@ from app.actividad.objetivos import ETIQUETAS_FRECUENCIA, opciones_objetivo
 from app.models import Usuario
 
 
+# Opciones del campo "sexo" (Función 1): femenino, masculino o neutro.
+SEXOS = [("femenino", "Femenino"), ("masculino", "Masculino"), ("neutro", "Neutro")]
+
+
 class RegistroForm(FlaskForm):
     """Función 1: registro con nombre, correo, edad y frecuencia de ejercicio."""
     nombre = StringField("Nombre", validators=[DataRequired("Escribe tu nombre."), Length(max=100)])
@@ -17,6 +21,7 @@ class RegistroForm(FlaskForm):
         DataRequired("Escribe tu correo."), Email("Correo no válido."), Length(max=150)])
     edad = IntegerField("Edad", validators=[
         InputRequired("Escribe tu edad."), NumberRange(min=10, max=100, message="Edad entre 10 y 100 años.")])
+    sexo = SelectField("Sexo", choices=SEXOS, default="neutro")
     peso = FloatField("Peso (kg)", validators=[Optional(), NumberRange(min=20, max=300)])
     estatura = FloatField("Estatura (m)", validators=[Optional(), NumberRange(min=0.8, max=2.5)])
     frecuencia = SelectField("¿Realizas ejercicio con frecuencia?",
@@ -64,6 +69,7 @@ class PerfilForm(FlaskForm):
     apellidos = StringField("Apellidos", validators=[DataRequired("Obligatorio."), Length(max=150)])
     correo = StringField("Correo electrónico", validators=[DataRequired("Obligatorio."), Email("Correo no válido."), Length(max=150)])
     edad = IntegerField("Edad", validators=[Optional(), NumberRange(min=10, max=100)])
+    sexo = SelectField("Sexo", choices=SEXOS)
     peso = FloatField("Peso (kg)", validators=[Optional(), NumberRange(min=20, max=300)])
     estatura = FloatField("Estatura (m)", validators=[Optional(), NumberRange(min=0.8, max=2.5)])
     frecuencia = SelectField("Frecuencia de ejercicio", choices=list(ETIQUETAS_FRECUENCIA.items()))

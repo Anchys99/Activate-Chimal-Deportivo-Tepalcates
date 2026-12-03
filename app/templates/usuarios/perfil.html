@@ -11,6 +11,7 @@
 <div class="tarjeta">
   <ul class="lista">
     <li><span>Edad</span><b>{{ usuario.edad or '—' }}</b></li>
+    <li><span>Sexo</span><b>{{ usuario.sexo|capitalize }}</b></li>
     <li><span>Peso</span><b>{{ (usuario.peso ~ ' kg') if usuario.peso else '—' }}</b></li>
     <li><span>Estatura</span><b>{{ (usuario.estatura ~ ' m') if usuario.estatura else '—' }}</b></li>
     {% if usuario.peso and usuario.estatura %}

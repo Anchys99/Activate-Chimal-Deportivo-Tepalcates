@@ -1,0 +1,107 @@
+{# Segundo lugar de información: guía de vida saludable.
+   Contenido parafraseado de fuentes oficiales (Secretaría de Salud e IMSS) y consejo de acudir con un profesional. #}
+{% extends "base.html" %}
+{% from "components/campos.html" import foto %}
+{% block titulo %}Vida saludable{% endblock %}
+{% block contenido %}
+<h1>Guía de vida saludable</h1>
+<p class="suave">Beneficios y hábitos para cuidarte, basados en fuentes oficiales del Gobierno de México.</p>
+
+{# Espacio para imagen: static/img/deportivo/vida_saludable.jpg #}
+{{ foto('deportivo/vida_saludable', 'Imagen de vida saludable', 'hero') }}
+
+{# Consejo principal: acudir con un profesional #}
+<div class="callout alerta">
+  <svg class="icono"><use href="#i-escudo"/></svg>
+  <div>
+    <b>Consulta siempre a un profesional de la salud</b>
+    <p style="margin:.3rem 0 0">Esta guía es informativa y no sustituye la atención médica. Antes de iniciar una actividad física o deporte,
+      acude con un especialista para revisar tu condición cardiovascular y locomotora <a class="ref" href="#f3">[3]</a>.
+      Si tienes alguna enfermedad, lesión, embarazo o dudas sobre tu alimentación, consulta a tu médico(a) o a un(a) nutriólogo(a).</p>
+  </div>
+</div>
+
+<h2>Cinco hábitos que suman</h2>
+<div class="rejilla-auto">
+  <div class="tarjeta habito"><svg class="icono"><use href="#i-reto"/></svg><h3>Muévete</h3><p class="suave" style="margin:0">Al menos 150 minutos de actividad moderada por semana <a class="ref" href="#f2">[2]</a>.</p></div>
+  <div class="tarjeta habito"><svg class="icono"><use href="#i-hoja"/></svg><h3>Come variado</h3><p class="suave" style="margin:0">Apóyate en el Plato del Bien Comer <a class="ref" href="#f7">[7]</a>.</p></div>
+  <div class="tarjeta habito"><svg class="icono"><use href="#i-gota"/></svg><h3>Hidrátate</h3><p class="suave" style="margin:0">De 6 a 8 vasos de agua simple al día <a class="ref" href="#f8">[8]</a>.</p></div>
+  <div class="tarjeta habito"><svg class="icono"><use href="#i-luna"/></svg><h3>Duerme bien</h3><p class="suave" style="margin:0">Los adultos necesitan de 7 a 9 horas <a class="ref" href="#f9">[9]</a>.</p></div>
+  <div class="tarjeta habito"><svg class="icono"><use href="#i-corazon"/></svg><h3>Cuida tu mente</h3><p class="suave" style="margin:0">Moverte genera sensación de bienestar <a class="ref" href="#f3">[3]</a>.</p></div>
+</div>
+
+<div class="dos-col" style="margin-top:1rem">
+  <div class="tarjeta">
+    <h2 style="margin-top:0">Beneficios de la actividad física</h2>
+    <p>La Secretaría de Salud resume que mantenerte activo <a class="ref" href="#f2">[2]</a>:</p>
+    <ul>
+      <li>Fortalece huesos y músculos.</li>
+      <li>Ayuda a prevenir enfermedades cardiovasculares, diabetes y cáncer.</li>
+      <li>Apoya el crecimiento y desarrollo saludable de las y los jóvenes.</li>
+      <li>Reduce síntomas de depresión y ansiedad.</li>
+      <li>Mejora el razonamiento y el aprendizaje.</li>
+      <li>Ayuda a mantener un peso corporal adecuado y mejora la salud del corazón.</li>
+    </ul>
+    <p class="suave" style="margin:0">Además, al moverte se liberan endorfinas que generan sensaciones de felicidad y tranquilidad <a class="ref" href="#f3">[3]</a>.</p>
+  </div>
+
+  <div class="tarjeta">
+    <h2 style="margin-top:0">¿Cuánto moverte?</h2>
+    <ul class="lista">
+      <li><span>Mínimo por semana</span><b>150 min <a class="ref" href="#f2">[2]</a></b></li>
+      <li><span>Para mayor beneficio</span><b>5 días · 45–60 min <a class="ref" href="#f3">[3]</a></b></li>
+    </ul>
+    <p class="suave" style="margin-top:.8rem">Según la misma fuente, más del 80 % de las y los adolescentes y 1 de cada 4 adultos
+      no alcanza el nivel recomendado <a class="ref" href="#f2">[2]</a>. ¡Empieza poco a poco!</p>
+    <p class="suave" style="margin:0">La meta de 6,000 pasos diarios es un objetivo propio de la app, no una recomendación oficial.</p>
+  </div>
+</div>
+
+<div class="dos-col">
+  <div class="tarjeta">
+    <h2 style="margin-top:0">Alimentación y agua</h2>
+    <p>El <b>Plato del Bien Comer</b> es la guía alimentaria que la Secretaría de Salud propone para la población mexicana <a class="ref" href="#f7">[7]</a>.
+       En cada comida procura incluir al menos un alimento de cada uno de sus tres grupos: verduras y frutas, cereales y tubérculos,
+       y leguminosas y alimentos de origen animal <a class="ref" href="#f8">[8]</a>.</p>
+    <p style="margin:0">Elige agua simple como bebida principal: se recomiendan de 6 a 8 vasos al día <a class="ref" href="#f8">[8]</a>.</p>
+  </div>
+
+  <div class="tarjeta">
+    <h2 style="margin-top:0">Dormir mejor</h2>
+    <p>Las personas adultas necesitan de 7 a 9 horas diarias; en niñas, niños y adolescentes la cantidad cambia con la edad <a class="ref" href="#f9">[9]</a>.</p>
+    <ul style="margin:0 0 .6rem">
+      <li>Mantén horarios regulares para dormir y levantarte, también en fines de semana y vacaciones <a class="ref" href="#f10">[10]</a>.</li>
+      <li>Evita las bebidas energizantes <a class="ref" href="#f10">[10]</a>.</li>
+      <li>Procura no tomar mucho líquido justo antes de acostarte <a class="ref" href="#f9">[9]</a>.</li>
+      <li>Hacer actividad física también forma parte de una buena higiene del sueño <a class="ref" href="#f10">[10]</a>.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="tarjeta beige">
+  <h2 style="margin-top:0">Cuida tu mente y evita riesgos</h2>
+  <p>El deporte te ayuda a manejar el estrés y las emociones, dos habilidades que protegen frente a las adicciones <a class="ref" href="#f1">[1]</a>.
+     Si necesitas hablar con alguien, la <b>Línea de la Vida</b> atiende al <b>800 911 2000</b> <a class="ref" href="#f4">[4]</a>.</p>
+  <div class="fila">
+    <a class="btn sec chico" href="/informacion/prevencion">Prevención de adicciones</a>
+    <a class="btn chico" href="/actividad/reto">Ir al reto diario</a>
+    <a class="btn sec chico" href="/estadisticas/">Ver mi progreso</a>
+  </div>
+</div>
+
+<div class="callout">
+  <svg class="icono"><use href="#i-correo"/></svg>
+  <div><b>¿Quién puede ayudarte?</b>
+    <p style="margin:.3rem 0 0">Médico(a) o centro de salud para tu valoración, nutriólogo(a) para tu alimentación y un(a) entrenador(a) o promotor(a) deportivo(a)
+      para una rutina segura. Usa esta app como apoyo, no como reemplazo de su orientación.</p></div>
+</div>
+
+<h2>Fuentes consultadas</h2>
+<ol class="fuentes lista" style="display:block;padding-left:0">
+  {% for f in fuentes %}
+  <li id="f{{ f.id }}" style="display:block"><b>[{{ f.id }}]</b> {{ f.apa }}
+    {% if f.url %}<br><a href="{{ f.url }}" target="_blank" rel="noopener">{{ f.url }}</a>{% endif %}</li>
+  {% endfor %}
+</ol>
+<p class="suave">Fuentes oficiales del Gobierno de México (Secretaría de Salud e IMSS). Contenido parafraseado con fines educativos.</p>
+{% endblock %}

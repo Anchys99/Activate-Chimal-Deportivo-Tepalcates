@@ -1,22 +1,38 @@
-{# Menú lateral (Función 18): Perfil, Clasificación, Avatar, Estadísticas, Prevención, Contacto, Tutorial y Salir #}
+{# Menú lateral (Función 18).
+   Celular: se abre con el botón ☰.  Computadora (≥1100 px): queda fijo a la izquierda
+   y muestra también los accesos de la barra inferior (clase "solo-escritorio"). #}
 {% set ruta = request.path %}
 <div class="velo" id="velo"></div>
 <aside class="menu-lateral" id="menu-lateral" aria-label="Menú">
   <div class="cabecera">
-    <canvas class="avatar avatar-mediano" width="128" height="128"
+    <canvas class="avatar avatar-mediano" width="132" height="132"
             data-avatar="{{ avatar_json }}" data-avatar-propio="1" data-recorte="busto"></canvas>
     <div>
       <b>{{ usuario_sesion.nombre }}</b><br>
       <span class="suave">Muévete a tu ritmo</span>
     </div>
   </div>
+
+  <div class="solo-escritorio">
+    <p class="grupo">Principal</p>
+    <a class="enlace solo-escritorio {{ 'activo' if ruta == '/usuarios/' }}" href="/usuarios/"><svg class="icono"><use href="#i-casa"/></svg>Inicio</a>
+    <a class="enlace solo-escritorio {{ 'activo' if ruta.startswith('/actividad/reto') }}" href="/actividad/reto"><svg class="icono"><use href="#i-reto"/></svg>Reto diario</a>
+    <a class="enlace solo-escritorio {{ 'activo' if ruta.startswith('/actividad/deportes') }}" href="/actividad/deportes"><svg class="icono"><use href="#i-deportes"/></svg>Deportes</a>
+    <a class="enlace solo-escritorio {{ 'activo' if ruta.startswith('/actividad/pasos') }}" href="/actividad/pasos"><svg class="icono"><use href="#i-pasos"/></svg>Pasos</a>
+    <a class="enlace solo-escritorio {{ 'activo' if ruta.startswith('/actividad/rutina') }}" href="/actividad/rutina"><svg class="icono"><use href="#i-rutina"/></svg>Mi rutina</a>
+  </div>
+
+  <p class="grupo">Mi espacio</p>
   <a class="enlace {{ 'activo' if ruta.startswith('/usuarios/perfil') }}" href="/usuarios/perfil"><svg class="icono"><use href="#i-usuario"/></svg>Perfil</a>
-  <a class="enlace {{ 'activo' if ruta.startswith('/comunidad') }}" href="/comunidad/clasificacion"><svg class="icono"><use href="#i-copa"/></svg>Clasificación</a>
   <a class="enlace {{ 'activo' if ruta.startswith('/avatar') }}" href="/avatar/"><svg class="icono"><use href="#i-avatar"/></svg>Avatar</a>
+  <a class="enlace {{ 'activo' if ruta.startswith('/actividad/objetivos') }}" href="/actividad/objetivos"><svg class="icono"><use href="#i-reto"/></svg>Mi objetivo</a>
   <a class="enlace {{ 'activo' if ruta == '/estadisticas/' }}" href="/estadisticas/"><svg class="icono"><use href="#i-grafica"/></svg>Estadísticas</a>
   <a class="enlace {{ 'activo' if ruta.startswith('/estadisticas/historial') }}" href="/estadisticas/historial"><svg class="icono"><use href="#i-reloj"/></svg>Historial</a>
+  <a class="enlace {{ 'activo' if ruta.startswith('/comunidad') }}" href="/comunidad/clasificacion"><svg class="icono"><use href="#i-copa"/></svg>Clasificación</a>
+
+  <p class="grupo">Aprende</p>
   <a class="enlace {{ 'activo' if ruta.startswith('/novedades') }}" href="/novedades/"><svg class="icono"><use href="#i-noticias"/></svg>Novedades deportivas</a>
-  <a class="enlace {{ 'activo' if ruta.startswith('/actividad/objetivos') }}" href="/actividad/objetivos"><svg class="icono"><use href="#i-reto"/></svg>Mi objetivo</a>
+  <a class="enlace {{ 'activo' if ruta.startswith('/informacion/vida-saludable') }}" href="/informacion/vida-saludable"><svg class="icono"><use href="#i-corazon"/></svg>Vida saludable</a>
   <a class="enlace {{ 'activo' if ruta.startswith('/informacion/prevencion') }}" href="/informacion/prevencion"><svg class="icono"><use href="#i-escudo"/></svg>Prevención</a>
   <a class="enlace {{ 'activo' if ruta.startswith('/informacion/contacto') }}" href="/informacion/contacto"><svg class="icono"><use href="#i-correo"/></svg>Contacto</a>
   <a class="enlace {{ 'activo' if ruta.startswith('/informacion/tutorial') }}" href="/informacion/tutorial"><svg class="icono"><use href="#i-ayuda"/></svg>Tutorial</a>

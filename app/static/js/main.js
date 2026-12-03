@@ -1,10 +1,5 @@
 /* =====================================================================
    Activate + Chimal · JavaScript general
-
-   1. Menú lateral (hamburguesa).
-   2. Avisos que se ocultan solos.
-   3. "¡Yei!": al registrar un avance el avatar celebra y dice "yei".
-   4. Calculadora manual de regla de tres (Estadísticas).
    ===================================================================== */
 (function () {
   "use strict";
@@ -59,6 +54,24 @@
     var yaSono = false;
     try { yaSono = sessionStorage.getItem(MARCA) === "1"; sessionStorage.removeItem(MARCA); } catch (e) {}
     window.AvatarChimal.celebrar({ sonido: !yaSono });
+  });
+
+  /* ---------- 5. Mostrar / ocultar contraseña ----------
+     Permite ver lo que se escribe para comprobar que es la contraseña que se quiere guardar. */
+  document.querySelectorAll('input[type="password"]').forEach(function (campo) {
+    var caja = document.createElement("div");
+    caja.className = "campo-clave";
+    campo.parentNode.insertBefore(caja, campo);
+    caja.appendChild(campo);
+    var ojo = document.createElement("button");
+    ojo.type = "button"; ojo.className = "ojo"; ojo.textContent = "Mostrar";
+    ojo.setAttribute("aria-label", "Mostrar u ocultar la contraseña");
+    ojo.addEventListener("click", function () {
+      var visible = campo.type === "text";
+      campo.type = visible ? "password" : "text";
+      ojo.textContent = visible ? "Mostrar" : "Ocultar";
+    });
+    caja.appendChild(ojo);
   });
 
   /* ---------- 4. Calculadora manual de regla de tres ---------- */

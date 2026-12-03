@@ -1,10 +1,8 @@
 /* =====================================================================
    Activate + Chimal · Hoja de estilos principal
-   Estilo: minimalista y moderno · rojo vino + beige
-   Diseño "móvil primero": se ve bien en celular y crece en pantallas grandes.
    ===================================================================== */
 
-/* ---------- 1. Variables de color y medidas (cámbialas aquí) ---------- */
+/* ---------- 1. Variables de color y medidas ---------- */
 :root {
   --vino: #6b1f33;          /* color principal */
   --vino-claro: #8c2f47;    /* hover y acentos */

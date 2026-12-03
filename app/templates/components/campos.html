@@ -22,3 +22,22 @@
 {% macro avatar_de(cfg, clase="avatar-mini") %}
 <canvas class="avatar {{ clase }}" width="80" height="80" data-avatar='{{ cfg|tojson }}' data-recorte="busto"></canvas>
 {% endmacro %}
+
+{# Foto con espacio reservado. ruta: sin extensión, p. ej. "deportes/futbol" o "deportivo/portada".
+   Si existe static/img/<ruta>.jpg|jpeg|png|webp se muestra; si no, aparece un recuadro
+   indicando dónde colocar la imagen (no hace falta tocar el código). #}
+{% macro foto(ruta, alt, clase="", pie=None) %}
+{% set archivo = imagen_de(ruta) %}
+<figure class="foto {{ clase }}">
+  {% if archivo %}
+    <img src="{{ url_for('static', filename=archivo) }}" alt="{{ alt }}" loading="lazy">
+    {% if pie %}<figcaption class="foto-pie">{{ pie }}</figcaption>{% endif %}
+  {% else %}
+    <div class="foto-vacia" role="img" aria-label="Espacio para imagen: {{ alt }}">
+      <svg class="icono"><use href="#i-foto"/></svg>
+      <b>{{ alt }}</b>
+      <small>static/img/{{ ruta }}.jpg</small>
+    </div>
+  {% endif %}
+</figure>
+{% endmacro %}

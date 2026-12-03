@@ -6,17 +6,26 @@ Diseño minimalista en rojo vino y beige, pensado primero para celular.
 ## Tecnologías
 Flask · Flask-SQLAlchemy · **Flask-Migrate** · Flask-WTF (formularios) · PostgreSQL (Render) / SQLite (local) · Canvas HTML5 · gunicorn
 
-## Ejecutar en tu computadora
-```bash
+## Ejecutar en tu computadora (Windows / PowerShell)
+```powershell
 python -m venv .venv
-.venv\Scripts\activate            # Windows  (Mac/Linux: source .venv/bin/activate)
-pip install -r requirements.txt
-copy .env.example .env            # Mac/Linux: cp .env.example .env
-flask --app run db upgrade        # crea las tablas con Flask-Migrate
-flask --app run sembrar-personal  # da de alta al personal autorizado
-python run.py                     # http://127.0.0.1:5000
+.venv\Scripts\Activate.ps1          # si lo bloquea: Set-ExecutionPolicy -Scope Process Bypass
+python -m pip install -r requirements.txt
+copy .env.example .env
+python -m flask --app run db upgrade        # crea/actualiza las tablas (migraciones 0001 y 0002)
+python -m flask --app run sembrar-personal  # da de alta al personal autorizado
+python run.py                               # http://127.0.0.1:5000
 ```
-Si cambias `models.py`: `flask --app run db migrate -m "descripcion"` y luego `flask --app run db upgrade`.
+Mac/Linux: `source .venv/bin/activate` y `cp .env.example .env`.
+Si cambias `models.py`: `python -m flask --app run db migrate -m "descripcion"` y luego `... db upgrade`.
+
+**Comprobar una contraseña:** la base guarda solo el *hash* (nunca el texto escrito, por seguridad).
+Para verificar que una clave coincide: `python -m flask --app run probar-clave correo@ejemplo.com`.
+
+## Imágenes del deportivo y de los deportes
+Copia tus fotos en `app/static/img/deportivo/` y `app/static/img/deportes/` con los nombres que indica el
+`LEEME.txt` de cada carpeta (portada, áreas, un archivo por deporte). Mientras no existan, la app muestra un recuadro
+punteado con el nombre esperado; al agregarlas aparecen solas, sin cambiar código.
 
 ## Publicar en Render
 1. Sube el proyecto a GitHub (ver abajo).
@@ -49,19 +58,19 @@ app/
   informacion/   Prevención, contacto, tutorial (F15-F17) + fuentes bibliográficas
   personal/      Acceso y administración de novedades (F19-F21)
   servicios/     correo, límite de intentos, semilla del personal
-  templates/ · static/ (css, js)
+  templates/ · static/ (css/chimal.css, js, img/deportivo, img/deportes)
 docs/            Manual integral, lista de funciones e infografías
 ```
 
 ## Funciones de la lista de cotejo
 | Módulo | Funciones | Dónde |
 |---|---|---|
-| Cuenta y perfil | 1 Registro · 2 Sesión · 3 Recuperación (código 6 dígitos, 15 min) · 4 Perfil/eliminar | `app/usuarios/` |
+| Cuenta y perfil | 1 Registro (nombre, correo, edad, sexo femenino/masculino/neutro) · 2 Sesión · 3 Recuperación (código 6 dígitos, 15 min) · 4 Perfil/eliminar | `app/usuarios/` |
 | Actividad y objetivos | 5 Deportes · 6 Objetivos (7 grupos de edad) · 7 Retos · 8 Actividades · 9 Pasos (6,000) | `app/actividad/`, `usuarios/routes.py` |
 | Estadísticas | 10 Estadísticas · 11 Historial | `app/estadisticas/` |
 | Comunidad | 12 Novedades · 13 Clasificación | `app/novedades/`, `app/comunidad/` |
 | Avatar | 14 Capas de piel, cabello, ropa y calzado (canvas, guardado en BD, PDF/PNG) | `app/avatar/`, `static/js/avatar.js` |
-| Información | 15 Prevención · 16 Contacto · 17 Tutorial | `app/informacion/` |
+| Información | 15 Prevención · 16 Contacto · 17 Tutorial · **Guía de vida saludable** (beneficios, fuentes oficiales y consejo de acudir con un profesional) | `app/informacion/` |
 | Navegación | 18 Barra inferior + menú hamburguesa | `templates/base.html`, `components/` |
 | Personal | 19 Acceso · 20 Administrar novedades · 21 Contenido | `app/personal/` |
 | Mejoras futuras | Contador de pasos (`contador_pasos.js`) · Códigos por correo (`servicios/correo.py`) · Límite de intentos (`servicios/limite_intentos.py`) · Avatar completo en BD | incluidas |
@@ -69,6 +78,10 @@ docs/            Manual integral, lista de funciones e infografías
 ## Guía de observación (partes de software)
 13 Formularios en Flask → `*/forms.py` · 14 Base de datos → `models.py` + `migrations/` · 15 Desarrollo → toda la app ·
 16 Render → `render.yaml` · 17 GitHub → sección anterior · 20 Documentación → `docs/` y este README.
+
+## Diseño responsivo
+`static/css/chimal.css` usa la paleta institucional (guinda, dorado, rojo, blanco, carbón) y se adapta a:
+celular (barra inferior + menú ☰), tableta/laptop pequeña (barra inferior flotante) y computadora (≥1100 px, menú lateral fijo).
 
 ## Notas
 - **Regla de tres:** `x = (B × C) ÷ A`. Ej.: 150 min = 100 % → 90 min = 60 %. Se usa en estadísticas, reto y pasos; la pantalla

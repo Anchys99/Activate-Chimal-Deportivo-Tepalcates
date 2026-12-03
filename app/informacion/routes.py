@@ -6,14 +6,21 @@ from app.models import Mensaje
 from app.utilidades import login_requerido, usuario_actual
 from . import informacion
 from .forms import ContactoForm
-from .fuentes import CITA, FUENTES
+from .fuentes import CITA, fuentes_por_ids
 
 
 @informacion.route("/prevencion")
 @login_requerido
 def prevencion():
     """Función 15: contenidos educativos sobre prevención de adicciones, con citas oficiales."""
-    return render_template("informacion/prevencion.html", fuentes=FUENTES, cita=CITA)
+    return render_template("informacion/prevencion.html", fuentes=fuentes_por_ids([1, 2, 3, 4, 5, 6]), cita=CITA)
+
+
+@informacion.route("/vida-saludable")
+@login_requerido
+def vida_saludable():
+    """Guía de vida saludable: beneficios y hábitos con fuentes oficiales y consejo de acudir a un profesional."""
+    return render_template("informacion/vida_saludable.html", fuentes=fuentes_por_ids([1, 2, 3, 4, 7, 8, 9, 10]))
 
 
 @informacion.route("/contacto", methods=["GET", "POST"])

@@ -1,36 +1,58 @@
-{# Función 5: Seleccionar actividades deportivas (información de 6 deportes y áreas) #}
+{# Función 5: deportes y áreas. Incluye espacios para las fotos del deportivo y de cada deporte #}
 {% extends "base.html" %}
+{% from "components/campos.html" import foto %}
 {% block titulo %}Deportes{% endblock %}
 {% block contenido %}
 {% if deporte %}
   <h1>{{ deporte.nombre }}</h1>
   <span class="etiqueta">{{ areas[deporte.area].nombre }}</span>
-  <div class="tarjeta" style="margin-top:.8rem">
+  <div style="margin-top:.9rem">
+    {# Foto del deporte: static/img/deportes/<clave>.jpg #}
+    {{ foto('deportes/' ~ clave, 'Foto de ' ~ deporte.nombre, 'ancha') }}
+  </div>
+  <div class="tarjeta">
     <p>{{ deporte.descripcion }}</p>
     <p><b>Duración sugerida:</b> {{ deporte.duracion }}</p>
     <h3>Beneficios</h3>
     <ul>{% for b in deporte.beneficios %}<li>{{ b }}</li>{% endfor %}</ul>
+    <div class="callout" style="margin:1rem 0 0">
+      <svg class="icono"><use href="#i-escudo"/></svg>
+      <p style="margin:0">Antes de empezar un deporte nuevo, acude con un profesional de la salud para una valoración.
+        <a href="/informacion/vida-saludable">Ver guía</a></p>
+    </div>
   </div>
   <a class="btn" href="{{ url_for('usuarios.actividad', actividad=deporte.nombre) }}">Registrar {{ deporte.nombre }}</a>
   <p style="margin-top:1rem"><a href="/actividad/deportes">&larr; Todos los deportes</a></p>
 {% else %}
   <h1>Deportes</h1>
-  <p class="suave">Conoce los deportes y sus beneficios para la comunidad.</p>
-  <div class="rejilla">
+  <p class="suave">Conoce los deportes, sus beneficios y las áreas del deportivo.</p>
+
+  <h2 style="margin-top:1.2rem">Los deportes</h2>
+  <div class="rejilla-auto">
     {% for clave, nombre in deportes %}
-      <a class="tarjeta centrado" style="text-decoration:none;font-weight:650" href="{{ url_for('actividad.detalle_deporte', clave=clave) }}">{{ nombre }}</a>
+      <a class="tarjeta elevar" style="text-decoration:none;color:inherit;padding:.7rem"
+         href="{{ url_for('actividad.detalle_deporte', clave=clave) }}">
+        {{ foto('deportes/' ~ clave, nombre) }}
+        <b>{{ nombre }}</b>
+      </a>
     {% endfor %}
   </div>
 
-  <h2>Áreas deportivas disponibles</h2>
+  <h2>Conoce el deportivo</h2>
   <p class="suave">Oferta de la unidad deportiva comunitaria (IMCUFIDECh).
      <a class="ref" href="/informacion/prevencion#f6">[6]</a></p>
-  {% for clave, area in areas.items() %}
-    <div class="tarjeta">
+  {# Foto general: static/img/deportivo/portada.jpg #}
+  {{ foto('deportivo/portada', 'Foto general del deportivo', 'hero') }}
+  <div class="rejilla-auto">
+    {% for clave, area in areas.items() %}
+    <div class="tarjeta" style="padding:.8rem">
+      {# Foto del área: static/img/deportivo/<clave>.jpg #}
+      {{ foto('deportivo/' ~ clave, area.nombre) }}
       <h3>{{ area.nombre }}</h3>
-      <p class="suave" style="margin-bottom:.5rem">{{ area.descripcion }}</p>
+      <p class="suave" style="margin-bottom:.6rem">{{ area.descripcion }}</p>
       <div class="fila">{% for d in area.disciplinas %}<span class="etiqueta">{{ d }}</span>{% endfor %}</div>
     </div>
-  {% endfor %}
+    {% endfor %}
+  </div>
 {% endif %}
 {% endblock %}

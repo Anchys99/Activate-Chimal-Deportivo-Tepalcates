@@ -1,0 +1,14 @@
+IMÁGENES DEL DEPORTIVO
+======================
+Copia aquí tus fotos con EXACTAMENTE estos nombres (extensión .jpg, .jpeg, .png o .webp).
+Si el archivo no existe, la app muestra un recuadro punteado con el nombre esperado.
+
+  portada.jpg            Foto principal (inicio y página de deportes). Sugerida: 1600 x 700 px
+  atletismo.jpg          Área: Atletismo y pista            (1200 x 900 px)
+  acuaticas.jpg          Área: Actividades acuáticas        (1200 x 900 px)
+  equipo.jpg             Área: Deportes en equipo           (1200 x 900 px)
+  combate.jpg            Área: Artes marciales y combate    (1200 x 900 px)
+  acondicionamiento.jpg  Área: Acondicionamiento y recreación (1200 x 900 px)
+  vida_saludable.jpg     Banner de la Guía de vida saludable (1600 x 700 px)
+
+Consejo: usa imágenes de menos de 500 KB para que la app cargue rápido.

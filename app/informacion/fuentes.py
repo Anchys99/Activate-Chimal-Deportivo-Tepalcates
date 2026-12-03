@@ -42,6 +42,30 @@ FUENTES = [
                "[Investigación en línea del equipo; no es documento de la Secretaría de Salud].",
         "url": "",
     },
+    {
+        "id": 7,
+        "apa": "Secretaría de Salud, Dirección General de Promoción de la Salud. (2023). Guías alimentarias saludables "
+               "y sostenibles para la población mexicana: Plato del Bien Comer [Infografía]. Gobierno de México.",
+        "url": "https://www.gob.mx/cms/uploads/attachment/file/863929/Infografi_a_Gui_as_Alimentarias_Poblacio_n_16Oct23.pdf",
+    },
+    {
+        "id": 8,
+        "apa": "Instituto Mexicano del Seguro Social. (s. f.). Características de una alimentación correcta "
+               "[Infografía NutrIMSS]. Gobierno de México.",
+        "url": "https://www.imss.gob.mx/sites/all/statics/salud/infografias/alimentacion-saludable/Caracteristicas-alimentacion-correcta.pdf",
+    },
+    {
+        "id": 9,
+        "apa": "Instituto Mexicano del Seguro Social. (s. f.). Higiene del sueño [Infografía]. Gobierno de México.",
+        "url": "https://www.imss.gob.mx/sites/all/statics/salud/infografiasl/Higiene-sueno.pdf",
+    },
+    {
+        "id": 10,
+        "apa": "Instituto Mexicano del Seguro Social. (2024, 16 de abril). Para atender problemas del sueño, IMSS recomienda "
+               "establecer horarios regulares para dormir, levantarse y evitar consumo de bebidas energizantes "
+               "[Boletín de prensa]. Gobierno de México.",
+        "url": "https://www.imss.gob.mx/sites/all/statics/i2f_news/IMSS%20Bolet%C3%ADn%20181.pdf",
+    },
 ]
 
 # Cita introductoria (Guía de observación, indicador 2). Fuente 1, introducción de la guía.
@@ -50,3 +74,8 @@ CITA = {
     "autor": "Secretaría de Salud – Comisión Nacional contra las Adicciones",
     "fuente": 1,
 }
+
+
+def fuentes_por_ids(ids):
+    """Devuelve solo las fuentes indicadas (cada página muestra únicamente las que usa)."""
+    return [f for f in FUENTES if f["id"] in ids]
