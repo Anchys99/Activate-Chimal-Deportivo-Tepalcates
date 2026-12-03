@@ -1,0 +1,36 @@
+{# Función 5: Seleccionar actividades deportivas (información de 6 deportes y áreas) #}
+{% extends "base.html" %}
+{% block titulo %}Deportes{% endblock %}
+{% block contenido %}
+{% if deporte %}
+  <h1>{{ deporte.nombre }}</h1>
+  <span class="etiqueta">{{ areas[deporte.area].nombre }}</span>
+  <div class="tarjeta" style="margin-top:.8rem">
+    <p>{{ deporte.descripcion }}</p>
+    <p><b>Duración sugerida:</b> {{ deporte.duracion }}</p>
+    <h3>Beneficios</h3>
+    <ul>{% for b in deporte.beneficios %}<li>{{ b }}</li>{% endfor %}</ul>
+  </div>
+  <a class="btn" href="{{ url_for('usuarios.actividad', actividad=deporte.nombre) }}">Registrar {{ deporte.nombre }}</a>
+  <p style="margin-top:1rem"><a href="/actividad/deportes">&larr; Todos los deportes</a></p>
+{% else %}
+  <h1>Deportes</h1>
+  <p class="suave">Conoce los deportes y sus beneficios para la comunidad.</p>
+  <div class="rejilla">
+    {% for clave, nombre in deportes %}
+      <a class="tarjeta centrado" style="text-decoration:none;font-weight:650" href="{{ url_for('actividad.detalle_deporte', clave=clave) }}">{{ nombre }}</a>
+    {% endfor %}
+  </div>
+
+  <h2>Áreas deportivas disponibles</h2>
+  <p class="suave">Oferta de la unidad deportiva comunitaria (IMCUFIDECh).
+     <a class="ref" href="/informacion/prevencion#f6">[6]</a></p>
+  {% for clave, area in areas.items() %}
+    <div class="tarjeta">
+      <h3>{{ area.nombre }}</h3>
+      <p class="suave" style="margin-bottom:.5rem">{{ area.descripcion }}</p>
+      <div class="fila">{% for d in area.disciplinas %}<span class="etiqueta">{{ d }}</span>{% endfor %}</div>
+    </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

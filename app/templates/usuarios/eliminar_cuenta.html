@@ -1,0 +1,18 @@
+{# Función 4: Eliminar cuenta con confirmación #}
+{% extends "base.html" %}
+{% from "components/campos.html" import campo %}
+{% block titulo %}Eliminar cuenta{% endblock %}
+{% block contenido %}
+<h1>Eliminar mi cuenta</h1>
+<div class="tarjeta beige"><p>Se borrarán tu perfil, actividades, pasos, retos y avatar. <b>Esta acción no se puede deshacer.</b></p></div>
+<form method="post" class="tarjeta">
+  {{ form.hidden_tag() }}
+  {{ campo(form.contrasena) }}
+  <div class="campo casilla{% if form.confirmar.errors %} con-error{% endif %}">
+    <label>{{ form.confirmar() }} {{ form.confirmar.label.text }}</label>
+    {% for e in form.confirmar.errors %}<div class="error">{{ e }}</div>{% endfor %}
+  </div>
+  <button class="btn peligro bloque" type="submit">Eliminar definitivamente</button>
+</form>
+<p><a href="/usuarios/perfil">&larr; Mejor no</a></p>
+{% endblock %}

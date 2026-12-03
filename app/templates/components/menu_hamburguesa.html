@@ -1,0 +1,24 @@
+{# Menú lateral (Función 18): Perfil, Clasificación, Avatar, Estadísticas, Prevención, Contacto, Tutorial y Salir #}
+{% set ruta = request.path %}
+<div class="velo" id="velo"></div>
+<aside class="menu-lateral" id="menu-lateral" aria-label="Menú">
+  <div class="cabecera">
+    <canvas class="avatar avatar-mediano" width="128" height="128"
+            data-avatar="{{ avatar_json }}" data-avatar-propio="1" data-recorte="busto"></canvas>
+    <div>
+      <b>{{ usuario_sesion.nombre }}</b><br>
+      <span class="suave">Muévete a tu ritmo</span>
+    </div>
+  </div>
+  <a class="enlace {{ 'activo' if ruta.startswith('/usuarios/perfil') }}" href="/usuarios/perfil"><svg class="icono"><use href="#i-usuario"/></svg>Perfil</a>
+  <a class="enlace {{ 'activo' if ruta.startswith('/comunidad') }}" href="/comunidad/clasificacion"><svg class="icono"><use href="#i-copa"/></svg>Clasificación</a>
+  <a class="enlace {{ 'activo' if ruta.startswith('/avatar') }}" href="/avatar/"><svg class="icono"><use href="#i-avatar"/></svg>Avatar</a>
+  <a class="enlace {{ 'activo' if ruta == '/estadisticas/' }}" href="/estadisticas/"><svg class="icono"><use href="#i-grafica"/></svg>Estadísticas</a>
+  <a class="enlace {{ 'activo' if ruta.startswith('/estadisticas/historial') }}" href="/estadisticas/historial"><svg class="icono"><use href="#i-reloj"/></svg>Historial</a>
+  <a class="enlace {{ 'activo' if ruta.startswith('/novedades') }}" href="/novedades/"><svg class="icono"><use href="#i-noticias"/></svg>Novedades deportivas</a>
+  <a class="enlace {{ 'activo' if ruta.startswith('/actividad/objetivos') }}" href="/actividad/objetivos"><svg class="icono"><use href="#i-reto"/></svg>Mi objetivo</a>
+  <a class="enlace {{ 'activo' if ruta.startswith('/informacion/prevencion') }}" href="/informacion/prevencion"><svg class="icono"><use href="#i-escudo"/></svg>Prevención</a>
+  <a class="enlace {{ 'activo' if ruta.startswith('/informacion/contacto') }}" href="/informacion/contacto"><svg class="icono"><use href="#i-correo"/></svg>Contacto</a>
+  <a class="enlace {{ 'activo' if ruta.startswith('/informacion/tutorial') }}" href="/informacion/tutorial"><svg class="icono"><use href="#i-ayuda"/></svg>Tutorial</a>
+  <a class="enlace salir" href="/usuarios/logout"><svg class="icono"><use href="#i-salir"/></svg>Salir</a>
+</aside>

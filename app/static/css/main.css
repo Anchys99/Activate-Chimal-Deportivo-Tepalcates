@@ -1,0 +1,248 @@
+/* =====================================================================
+   Activate + Chimal · Hoja de estilos principal
+   Estilo: minimalista y moderno · rojo vino + beige
+   Diseño "móvil primero": se ve bien en celular y crece en pantallas grandes.
+   ===================================================================== */
+
+/* ---------- 1. Variables de color y medidas (cámbialas aquí) ---------- */
+:root {
+  --vino: #6b1f33;          /* color principal */
+  --vino-claro: #8c2f47;    /* hover y acentos */
+  --vino-oscuro: #45121f;   /* barra superior, textos fuertes */
+  --beige: #efe4d3;         /* fondos secundarios */
+  --crema: #f8f3ea;         /* fondo general */
+  --arena: #dccbb0;         /* bordes y detalles suaves */
+  --tinta: #2a1a1e;         /* texto principal */
+  --suave: #6f5a5e;         /* texto secundario */
+  --ok: #3d7a5a;            /* éxito */
+  --alerta: #b4532a;        /* aviso / error */
+  --radio: 16px;
+  --sombra: 0 6px 20px rgba(69, 18, 31, .08);
+  --ancho: 680px;           /* ancho máximo del contenido */
+  --barra: 60px;            /* alto de la barra superior e inferior */
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--tinta);
+  background: var(--crema);
+  line-height: 1.55;
+  padding-top: var(--barra);
+}
+body.con-nav-inferior { padding-bottom: calc(var(--barra) + 16px); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5rem; letter-spacing: -.01em; }
+h1 { font-size: 1.65rem; font-weight: 700; color: var(--vino-oscuro); }
+h2 { font-size: 1.15rem; font-weight: 650; color: var(--vino); margin-top: 1.6rem; }
+h3 { font-size: 1rem; font-weight: 650; }
+p { margin: 0 0 .9rem; }
+a { color: var(--vino); text-underline-offset: 3px; }
+a:hover { color: var(--vino-claro); }
+.suave { color: var(--suave); font-size: .92rem; }
+.centrado { text-align: center; }
+.oculto-lector {  /* texto solo para lectores de pantalla */
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+}
+
+/* ---------- 3. Estructura ---------- */
+.contenedor { max-width: var(--ancho); margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+.fila { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+.fila-entre { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.rejilla { display: grid; gap: .75rem; grid-template-columns: repeat(2, 1fr); }
+.rejilla-3 { display: grid; gap: .6rem; grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 600px) { .rejilla-4 { grid-template-columns: repeat(4, 1fr); } }
+.rejilla-4 { display: grid; gap: .6rem; grid-template-columns: repeat(2, 1fr); }
+
+/* ---------- 4. Barra superior ---------- */
+.barra-superior {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--barra); z-index: 40;
+  background: var(--vino-oscuro); color: var(--beige);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 .75rem;
+}
+.barra-superior a { color: var(--beige); text-decoration: none; }
+.marca { font-weight: 800; letter-spacing: .02em; font-size: 1.05rem; }
+.marca span { color: #e7b8a0; }
+.boton-icono {
+  background: none; border: 0; color: inherit; width: 44px; height: 44px; border-radius: 12px;
+  display: grid; place-items: center; cursor: pointer;
+}
+.boton-icono:hover { background: rgba(255, 255, 255, .1); }
+
+/* Iconos (sprite SVG definido en base.html) */
+.icono { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8;
+         stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 5. Menú lateral (hamburguesa) ---------- */
+.velo { position: fixed; inset: 0; background: rgba(42, 26, 30, .45); z-index: 50;
+        opacity: 0; pointer-events: none; transition: opacity .2s; }
+.velo.abierto { opacity: 1; pointer-events: auto; }
+.menu-lateral {
+  position: fixed; top: 0; bottom: 0; left: 0; width: min(300px, 84vw); z-index: 60;
+  background: var(--crema); transform: translateX(-100%); transition: transform .25s ease;
+  display: flex; flex-direction: column; padding: 1rem; overflow-y: auto;
+  box-shadow: 8px 0 30px rgba(0, 0, 0, .2);
+}
+.menu-lateral.abierto { transform: none; }
+.menu-lateral .cabecera { display: flex; align-items: center; gap: .75rem; padding-bottom: 1rem;
+                          border-bottom: 1px solid var(--arena); margin-bottom: .5rem; }
+.menu-lateral a.enlace {
+  display: flex; align-items: center; gap: .75rem; padding: .7rem .6rem; border-radius: 12px;
+  color: var(--tinta); text-decoration: none; font-weight: 500;
+}
+.menu-lateral a.enlace:hover, .menu-lateral a.enlace.activo { background: var(--beige); color: var(--vino); }
+.menu-lateral .salir { margin-top: auto; color: var(--alerta); }
+
+/* ---------- 6. Barra inferior ---------- */
+.nav-inferior {
+  position: fixed; bottom: 0; left: 0; right: 0; height: var(--barra); z-index: 40;
+  background: var(--beige); border-top: 1px solid var(--arena);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+}
+.nav-inferior a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: var(--suave); text-decoration: none; font-size: .72rem; font-weight: 600;
+}
+.nav-inferior a.activo { color: var(--vino); }
+.nav-inferior a.activo .icono { stroke-width: 2.4; }
+
+/* ---------- 7. Tarjetas, botones y textos ---------- */
+.tarjeta {
+  background: #fff; border: 1px solid var(--arena); border-radius: var(--radio);
+  padding: 1rem; margin-bottom: .85rem; box-shadow: var(--sombra);
+}
+.tarjeta.beige { background: var(--beige); box-shadow: none; }
+.tarjeta.vino { background: var(--vino); color: var(--crema); border-color: var(--vino); }
+.tarjeta.vino h1, .tarjeta.vino h2, .tarjeta.vino a { color: var(--crema); }
+.dato { text-align: center; padding: .8rem .4rem; }
+.dato b { display: block; font-size: 1.5rem; color: var(--vino); line-height: 1.1; }
+.dato small { color: var(--suave); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .75rem 1.2rem; border-radius: 999px; border: 1.5px solid var(--vino);
+  background: var(--vino); color: #fff; font: inherit; font-weight: 650; cursor: pointer;
+  text-decoration: none; min-height: 46px; transition: background .15s, transform .05s;
+}
+.btn:hover { background: var(--vino-claro); border-color: var(--vino-claro); color: #fff; }
+.btn:active { transform: scale(.98); }
+.btn.sec { background: transparent; color: var(--vino); }
+.btn.sec:hover { background: var(--beige); color: var(--vino); }
+.btn.peligro { background: var(--alerta); border-color: var(--alerta); }
+.btn.bloque { width: 100%; }
+.btn.chico { padding: .4rem .9rem; min-height: 36px; font-size: .9rem; }
+.btn[disabled] { opacity: .6; cursor: wait; }
+
+.etiqueta { display: inline-block; padding: .15rem .65rem; border-radius: 999px; font-size: .78rem;
+            font-weight: 650; background: var(--beige); color: var(--vino); }
+.etiqueta.ok { background: #dcefe4; color: var(--ok); }
+.etiqueta.alerta { background: #f6e0d5; color: var(--alerta); }
+
+/* ---------- 8. Formularios ---------- */
+.campo { margin-bottom: .9rem; }
+.campo label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: .3rem; }
+.campo input, .campo select, .campo textarea, .entrada {
+  width: 100%; padding: .75rem .9rem; font: inherit; color: var(--tinta);
+  background: #fff; border: 1.5px solid var(--arena); border-radius: 12px; min-height: 46px;
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus, .entrada:focus {
+  outline: none; border-color: var(--vino); box-shadow: 0 0 0 3px rgba(107, 31, 51, .15);
+}
+.campo textarea { min-height: 120px; resize: vertical; }
+.campo.con-error input, .campo.con-error select, .campo.con-error textarea { border-color: var(--alerta); }
+.campo .error { color: var(--alerta); font-size: .85rem; margin-top: .25rem; }
+.campo .ayuda { color: var(--suave); font-size: .82rem; margin-top: .25rem; }
+.campo.casilla label { display: flex; gap: .6rem; align-items: flex-start; font-weight: 500; }
+.campo.casilla input { width: auto; min-height: 0; margin-top: .25rem; }
+.en-linea { display: flex; gap: .5rem; align-items: stretch; }
+.en-linea .entrada { flex: 1; min-width: 0; }
+
+/* ---------- 9. Mensajes (flash) ---------- */
+.avisos { max-width: var(--ancho); margin: 0 auto; padding: .75rem 1rem 0; }
+.aviso { padding: .75rem 1rem; border-radius: 12px; margin-bottom: .5rem; font-weight: 500;
+         border: 1px solid transparent; }
+.aviso.ok { background: #e3f1e9; color: #25573e; border-color: #bfdccb; }
+.aviso.error { background: #fbe6dd; color: #8a3a19; border-color: #efc3ae; }
+
+/* ---------- 10. Barras de progreso ---------- */
+.progreso { height: 14px; background: var(--beige); border-radius: 999px; overflow: hidden;
+            border: 1px solid var(--arena); }
+.progreso > i { display: block; height: 100%; background: linear-gradient(90deg, var(--vino), var(--vino-claro));
+                border-radius: 999px; transition: width .6s ease; }
+.progreso.ok > i { background: linear-gradient(90deg, #2f6a4d, var(--ok)); }
+.fila-progreso { margin-bottom: .9rem; }
+.fila-progreso .fila-entre { font-size: .92rem; margin-bottom: .25rem; }
+
+/* ---------- 11. Listas y tablas ---------- */
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista li { padding: .7rem 0; border-bottom: 1px solid var(--beige); display: flex;
+            justify-content: space-between; gap: .75rem; align-items: center; }
+.lista li:last-child { border-bottom: 0; }
+.tabla-scroll { overflow-x: auto; }
+table.tabla { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tabla th { text-align: left; color: var(--suave); font-weight: 600; font-size: .8rem;
+            text-transform: uppercase; letter-spacing: .04em; padding: .5rem; }
+.tabla td { padding: .6rem .5rem; border-top: 1px solid var(--beige); }
+.tabla tr.yo td { background: var(--beige); font-weight: 650; }
+
+/* ---------- 12. Avatar (visible fuera del editor) ---------- */
+canvas.avatar { display: block; }
+.avatar-mini { width: 40px; height: 40px; border-radius: 50%; background: var(--beige);
+               border: 2px solid var(--arena); }
+.avatar-mediano { width: 64px; height: 64px; border-radius: 50%; background: var(--beige);
+                  border: 2px solid var(--arena); }
+.avatar-hero { width: 150px; height: 200px; margin: 0 auto; }
+.avatar-editor { width: 100%; max-width: 300px; aspect-ratio: 3 / 4; margin: 0 auto;
+                 border-radius: var(--radio); background: var(--beige); border: 1px solid var(--arena); }
+.celebrando { animation: salto .45s ease-in-out 3; }
+@keyframes salto { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
+.burbuja-yei {
+  position: fixed; top: 70px; right: 14px; z-index: 80; background: var(--vino); color: var(--crema);
+  font-weight: 800; padding: .5rem 1rem; border-radius: 999px 999px 4px 999px;
+  box-shadow: var(--sombra); animation: aparecer 1.4s ease forwards; pointer-events: none;
+}
+@keyframes aparecer { 0% { opacity: 0; transform: scale(.6) } 15% { opacity: 1; transform: scale(1.1) }
+                      80% { opacity: 1 } 100% { opacity: 0; transform: translateY(-10px) } }
+
+/* Selectores del editor de avatar */
+.opciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .9rem; }
+.muestra { width: 38px; height: 38px; border-radius: 50%; border: 3px solid #fff; cursor: pointer;
+           box-shadow: 0 0 0 1.5px var(--arena); }
+.muestra.activa { box-shadow: 0 0 0 3px var(--vino); }
+.estilo { padding: .45rem .9rem; border-radius: 999px; border: 1.5px solid var(--arena); background: #fff;
+          font: inherit; cursor: pointer; text-transform: capitalize; }
+.estilo.activo { background: var(--vino); color: #fff; border-color: var(--vino); }
+
+/* ---------- 13. Clasificación ---------- */
+.puesto { width: 34px; height: 34px; border-radius: 50%; display: inline-grid; place-items: center;
+          font-weight: 800; background: var(--beige); color: var(--vino); }
+.puesto.p1 { background: #d4af37; color: #fff; }
+.puesto.p2 { background: #a8a9ad; color: #fff; }
+.puesto.p3 { background: #b87333; color: #fff; }
+
+/* ---------- 14. Citas y bloques de contenido ---------- */
+.cita { border-left: 4px solid var(--vino); padding: .4rem 0 .4rem 1rem; margin: 0 0 1rem;
+        font-size: 1.05rem; font-style: italic; color: var(--vino-oscuro); }
+.cita footer { font-style: normal; font-size: .82rem; color: var(--suave); margin-top: .3rem; }
+.ref { font-size: .75rem; vertical-align: super; color: var(--vino); text-decoration: none; font-weight: 700; }
+.fuentes li { padding: .5rem 0; font-size: .85rem; display: block; word-break: break-word; }
+.paso-num { width: 30px; height: 30px; border-radius: 50%; background: var(--vino); color: #fff;
+            display: inline-grid; place-items: center; font-weight: 700; flex: none; }
+
+/* ---------- 15. Pantallas de acceso (sin navegación) ---------- */
+.acceso { max-width: 420px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.acceso .logo { text-align: center; margin: .5rem 0 1.25rem; }
+.acceso .logo b { font-size: 1.7rem; color: var(--vino-oscuro); letter-spacing: .02em; }
+.acceso .logo b span { color: var(--vino-claro); }
+.acceso .logo small { display: block; color: var(--suave); letter-spacing: .18em; font-size: .7rem; }
+
+/* ---------- 16. Pantallas grandes ---------- */
+@media (min-width: 900px) {
+  .contenedor { padding-top: 2rem; }
+  h1 { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

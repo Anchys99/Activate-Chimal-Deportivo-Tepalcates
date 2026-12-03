@@ -1,0 +1,28 @@
+{# Función 4: Consultar perfil #}
+{% extends "base.html" %}
+{% block titulo %}Mi perfil{% endblock %}
+{% block contenido %}
+<div class="tarjeta centrado">
+  <canvas class="avatar avatar-hero" width="300" height="400"
+          data-avatar="{{ avatar_json }}" data-avatar-propio="1"></canvas>
+  <h1>{{ usuario.nombre }} {{ usuario.apellidos }}</h1>
+  <p class="suave">{{ usuario.correo }}</p>
+</div>
+<div class="tarjeta">
+  <ul class="lista">
+    <li><span>Edad</span><b>{{ usuario.edad or '—' }}</b></li>
+    <li><span>Peso</span><b>{{ (usuario.peso ~ ' kg') if usuario.peso else '—' }}</b></li>
+    <li><span>Estatura</span><b>{{ (usuario.estatura ~ ' m') if usuario.estatura else '—' }}</b></li>
+    {% if usuario.peso and usuario.estatura %}
+    {# Índice de masa corporal: peso ÷ estatura² #}
+    <li><span>IMC (referencia)</span><b>{{ '%.1f'|format(usuario.peso / (usuario.estatura ** 2)) }}</b></li>
+    {% endif %}
+    <li><span>Objetivo</span><b>{{ usuario.objetivo|replace('_', ' ')|capitalize if usuario.objetivo else '—' }}</b></li>
+    <li><span>Frecuencia</span><b>{{ usuario.frecuencia|capitalize }}</b></li>
+  </ul>
+</div>
+<div class="fila">
+  <a class="btn" href="/usuarios/perfil/editar">Editar perfil</a>
+  <a class="btn sec" href="/usuarios/perfil/eliminar">Eliminar cuenta</a>
+</div>
+{% endblock %}

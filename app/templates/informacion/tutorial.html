@@ -1,0 +1,27 @@
+{# Función 17: Tutorial de navegación #}
+{% extends "base.html" %}
+{% block titulo %}Tutorial{% endblock %}
+{% block contenido %}
+<h1>Tutorial de navegación</h1>
+<p class="suave">Así se usa Activate + Chimal en 8 pasos.</p>
+{% set pasos = [
+  ("Crea tu avatar", "Entra a Avatar (menú ☰) y elige piel, cabello, ropa y calzado. Guárdalo: lo verás arriba en cada pantalla.", "/avatar/"),
+  ("Elige tu objetivo", "Bajar de peso, ganar masa muscular o mantenerte activo. Cada uno muestra ejercicios para 7 grupos de edad.", "/actividad/objetivos"),
+  ("Cumple el reto diario", "En la barra inferior toca Reto diario y suma repeticiones durante el día hasta llegar al 100 %.", "/actividad/reto"),
+  ("Registra tus actividades", "Desde Inicio toca “Registrar actividad” y guarda tipo, duración y distancia.", "/usuarios/seleccionar-actividad"),
+  ("Cuenta tus pasos", "En Pasos captura cuántos diste hoy; la meta es de 6,000.", "/actividad/pasos"),
+  ("Escucha el “¡yei!”", "Cada vez que registras un avance, tu avatar celebra y lo dice. Sube el volumen de tu dispositivo.", "/avatar/"),
+  ("Revisa tu progreso", "Estadísticas muestra tus porcentajes con regla de tres; Historial, lo que hiciste cada día.", "/estadisticas/"),
+  ("Compite y aprende", "Mira la Clasificación, las Novedades deportivas y la sección de Prevención.", "/comunidad/clasificacion")
+] %}
+{% for titulo, texto, enlace in pasos %}
+<div class="tarjeta fila" style="flex-wrap:nowrap;align-items:flex-start">
+  <span class="paso-num">{{ loop.index }}</span>
+  <div><h3>{{ titulo }}</h3><p class="suave" style="margin:0 0 .4rem">{{ texto }}</p><a href="{{ enlace }}">Ir ahora &rarr;</a></div>
+</div>
+{% endfor %}
+<div class="tarjeta beige">
+  <h3>Navegación</h3>
+  <p style="margin:0">La <b>barra inferior</b> lleva a Inicio, Reto diario, Deportes, Pasos y Mi rutina. El <b>menú ☰</b> abre Perfil, Clasificación, Avatar, Estadísticas, Prevención, Contacto, Tutorial y Salir.</p>
+</div>
+{% endblock %}

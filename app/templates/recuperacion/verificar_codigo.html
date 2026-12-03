@@ -1,0 +1,16 @@
+{# Función 3, paso 2: código de verificación y nueva contraseña #}
+{% extends "base.html" %}
+{% from "components/campos.html" import campo %}
+{% block titulo %}Verificar código{% endblock %}
+{% block clase_main %}acceso{% endblock %}
+{% block contenido %}
+<h1 class="centrado">Escribe tu código</h1>
+<form method="post" class="tarjeta">
+  {{ form.hidden_tag() }}
+  {{ campo(form.codigo, inputmode="numeric", maxlength="6", autocomplete="one-time-code") }}
+  {{ campo(form.contrasena, autocomplete="new-password") }}
+  {{ campo(form.confirmar, autocomplete="new-password") }}
+  <button class="btn bloque" type="submit">Cambiar contraseña</button>
+</form>
+<p class="centrado"><a href="/usuarios/recuperar">Pedir un código nuevo</a></p>
+{% endblock %}

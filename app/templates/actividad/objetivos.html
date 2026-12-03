@@ -1,0 +1,35 @@
+{# Función 6: Seleccionar objetivos personales; cada objetivo muestra ejercicios por 7 grupos de edad #}
+{% extends "base.html" %}
+{% block titulo %}Mi objetivo{% endblock %}
+{% block contenido %}
+{% if objetivo %}
+  <h1>{{ objetivo.nombre }}</h1>
+  <p>{{ objetivo.descripcion }}</p>
+  <form method="post" action="{{ url_for('actividad.elegir_objetivo', clave=clave) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if clave == elegido %}<span class="etiqueta ok">✓ Es tu objetivo actual</span>
+    {% else %}<button class="btn" type="submit">Elegir este objetivo</button>{% endif %}
+  </form>
+  <h2>Ejercicios por grupo de edad</h2>
+  {% for g in grupos %}
+  <div class="tarjeta {{ 'beige' if g.grupo == mi_grupo }}">
+    <h3>{{ g.grupo }} años {% if g.grupo == mi_grupo %}<span class="etiqueta ok">tu grupo</span>{% endif %}</h3>
+    <ul class="lista">
+      {% for e in g.ejercicios %}<li><span>{{ e.nombre }}</span><b>{{ e.repeticiones }} rep.</b></li>{% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+  <p><a href="/actividad/objetivos">&larr; Objetivos</a></p>
+{% else %}
+  <h1>Mi objetivo</h1>
+  <p class="suave">Elige qué quieres lograr; tu reto diario se ajusta a tu edad y frecuencia.</p>
+  {% for clave, o in objetivos.items() %}
+  <a href="{{ url_for('actividad.detalle_objetivo', clave=clave) }}" style="text-decoration:none;color:inherit">
+    <div class="tarjeta">
+      <div class="fila-entre"><h3>{{ o.nombre }}</h3>{% if clave == elegido %}<span class="etiqueta ok">✓ elegido</span>{% endif %}</div>
+      <p class="suave" style="margin:0">{{ o.descripcion }}</p>
+    </div>
+  </a>
+  {% endfor %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{# Función 8: Registrar actividades físicas (el avatar dice "¡yei!" al guardar) #}
+{% extends "base.html" %}
+{% from "components/campos.html" import campo %}
+{% block titulo %}{{ actividad }}{% endblock %}
+{% block contenido %}
+<h1>Registrar actividad</h1>
+{# data-avance: main.js reproduce el "¡yei!" al enviar #}
+<form method="post" class="tarjeta" data-avance>
+  {{ form.hidden_tag() }}
+  {{ campo(form.deporte) }}
+  {{ campo(form.tiempo, min="1", max="600", inputmode="numeric") }}
+  {{ campo(form.distancia, min="0", max="300") }}
+  {{ campo(form.esfuerzo) }}
+  <button class="btn bloque" type="submit">Guardar actividad</button>
+</form>
+<p><a href="/usuarios/seleccionar-actividad">&larr; Elegir otra actividad</a></p>
+{% endblock %}

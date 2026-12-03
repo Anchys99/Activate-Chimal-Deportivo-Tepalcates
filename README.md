@@ -1,0 +1,78 @@
+# Activate + Chimal · *Muévete a tu ritmo*
+
+Aplicación web (Flask) para mantenerte en movimiento, cumplir retos diarios y llevar el registro de tu progreso.
+Diseño minimalista en rojo vino y beige, pensado primero para celular.
+
+## Tecnologías
+Flask · Flask-SQLAlchemy · **Flask-Migrate** · Flask-WTF (formularios) · PostgreSQL (Render) / SQLite (local) · Canvas HTML5 · gunicorn
+
+## Ejecutar en tu computadora
+```bash
+python -m venv .venv
+.venv\Scripts\activate            # Windows  (Mac/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+copy .env.example .env            # Mac/Linux: cp .env.example .env
+flask --app run db upgrade        # crea las tablas con Flask-Migrate
+flask --app run sembrar-personal  # da de alta al personal autorizado
+python run.py                     # http://127.0.0.1:5000
+```
+Si cambias `models.py`: `flask --app run db migrate -m "descripcion"` y luego `flask --app run db upgrade`.
+
+## Publicar en Render
+1. Sube el proyecto a GitHub (ver abajo).
+2. En Render: **New → Blueprint** y elige el repositorio. `render.yaml` crea el servicio web y la base PostgreSQL.
+3. El build ejecuta `pip install`, `flask db upgrade` y `flask sembrar-personal` automáticamente.
+4. (Opcional) Agrega `MAIL_SERVER`, `MAIL_USERNAME`, `MAIL_PASSWORD` para enviar los códigos de recuperación por correo real.
+   Sin ellos la app funciona en modo demostración y muestra el código en pantalla.
+
+## Subir a GitHub
+```bash
+git init && git add . && git commit -m "Activate + Chimal"
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/TU_REPO.git
+git push -u origin main
+```
+> `docs/infografias/` pesa ~100 MB; si GitHub lo rechaza, agrégala al `.gitignore`.
+
+## Estructura
+```
+run.py · render.yaml · Procfile · requirements.txt
+migrations/                  Flask-Migrate (esquema inicial 0001)
+app/
+  __init__.py  config.py  extensions.py  models.py  utilidades.py  comandos.py
+  usuarios/      Cuenta y perfil (F1-F4) + registro de actividades (F8)
+  actividad/     Deportes, objetivos, retos, pasos (F5-F7, F9)
+  estadisticas/  Estadísticas con regla de tres (F10) e historial (F11)
+  novedades/     Novedades deportivas (F12)
+  comunidad/     Clasificación (F13)
+  avatar/        Avatar en canvas (F14)
+  informacion/   Prevención, contacto, tutorial (F15-F17) + fuentes bibliográficas
+  personal/      Acceso y administración de novedades (F19-F21)
+  servicios/     correo, límite de intentos, semilla del personal
+  templates/ · static/ (css, js)
+docs/            Manual integral, lista de funciones e infografías
+```
+
+## Funciones de la lista de cotejo
+| Módulo | Funciones | Dónde |
+|---|---|---|
+| Cuenta y perfil | 1 Registro · 2 Sesión · 3 Recuperación (código 6 dígitos, 15 min) · 4 Perfil/eliminar | `app/usuarios/` |
+| Actividad y objetivos | 5 Deportes · 6 Objetivos (7 grupos de edad) · 7 Retos · 8 Actividades · 9 Pasos (6,000) | `app/actividad/`, `usuarios/routes.py` |
+| Estadísticas | 10 Estadísticas · 11 Historial | `app/estadisticas/` |
+| Comunidad | 12 Novedades · 13 Clasificación | `app/novedades/`, `app/comunidad/` |
+| Avatar | 14 Capas de piel, cabello, ropa y calzado (canvas, guardado en BD, PDF/PNG) | `app/avatar/`, `static/js/avatar.js` |
+| Información | 15 Prevención · 16 Contacto · 17 Tutorial | `app/informacion/` |
+| Navegación | 18 Barra inferior + menú hamburguesa | `templates/base.html`, `components/` |
+| Personal | 19 Acceso · 20 Administrar novedades · 21 Contenido | `app/personal/` |
+| Mejoras futuras | Contador de pasos (`contador_pasos.js`) · Códigos por correo (`servicios/correo.py`) · Límite de intentos (`servicios/limite_intentos.py`) · Avatar completo en BD | incluidas |
+
+## Guía de observación (partes de software)
+13 Formularios en Flask → `*/forms.py` · 14 Base de datos → `models.py` + `migrations/` · 15 Desarrollo → toda la app ·
+16 Render → `render.yaml` · 17 GitHub → sección anterior · 20 Documentación → `docs/` y este README.
+
+## Notas
+- **Regla de tres:** `x = (B × C) ÷ A`. Ej.: 150 min = 100 % → 90 min = 60 %. Se usa en estadísticas, reto y pasos; la pantalla
+  *Estadísticas* incluye además una calculadora manual.
+- **“¡Yei!”:** al registrar actividad, pasos o repeticiones el avatar celebra y la voz del navegador dice “¡yei!”.
+- **Fuentes:** el contenido de prevención y actividad física cita documentos oficiales de la Secretaría de Salud (ver `app/informacion/fuentes.py`).
+- **Personal:** las contraseñas se guardan solo como hash (`app/servicios/semilla.py`). Cámbialas antes de publicar.

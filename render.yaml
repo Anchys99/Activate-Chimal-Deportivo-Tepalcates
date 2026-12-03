@@ -1,0 +1,27 @@
+# Plano de despliegue para Render (https://render.com).
+# Crea un servicio web con Flask + una base de datos PostgreSQL gratuita.
+services:
+  - type: web
+    name: activate-chimal
+    runtime: python
+    plan: free
+    # 1) instala dependencias  2) crea/actualiza tablas con Flask-Migrate
+    # 3) da de alta al personal autorizado (idempotente)
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      flask --app run db upgrade &&
+      flask --app run sembrar-personal
+    startCommand: gunicorn run:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: activate-chimal-db
+          property: connectionString
+
+databases:
+  - name: activate-chimal-db
+    plan: free

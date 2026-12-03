@@ -1,0 +1,16 @@
+{# Función 16: Formulario de contacto #}
+{% extends "base.html" %}
+{% from "components/campos.html" import campo %}
+{% block titulo %}Contacto{% endblock %}
+{% block contenido %}
+<h1>Contacto</h1>
+<p class="suave">¿Dudas, ideas o comentarios? Escríbenos y el equipo te responderá.</p>
+<form method="post" class="tarjeta">
+  {{ form.hidden_tag() }}
+  {{ campo(form.nombre) }}
+  {{ campo(form.correo, type="email") }}
+  {{ campo(form.asunto) }}
+  {{ campo(form.mensaje, rows="5") }}
+  <button class="btn bloque" type="submit">Enviar mensaje</button>
+</form>
+{% endblock %}

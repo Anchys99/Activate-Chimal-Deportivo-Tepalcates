@@ -1,0 +1,17 @@
+{# Función 20: crear / editar novedad #}
+{% extends "base.html" %}
+{% from "components/campos.html" import campo %}
+{% block titulo %}{{ 'Editar' if editando else 'Nueva' }} novedad{% endblock %}
+{% block contenido %}
+<h1>{{ 'Editar' if editando else 'Nueva' }} novedad</h1>
+<form method="post" class="tarjeta">
+  {{ form.hidden_tag() }}
+  {{ campo(form.titulo) }}
+  {{ campo(form.descripcion, rows="6") }}
+  <div class="rejilla">{{ campo(form.tipo) }}{{ campo(form.estado) }}</div>
+  {{ campo(form.lugar) }}
+  {{ campo(form.fecha_evento) }}
+  <button class="btn bloque" type="submit">Guardar</button>
+</form>
+<p><a href="/personal/novedades">&larr; Volver</a></p>
+{% endblock %}

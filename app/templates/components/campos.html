@@ -1,0 +1,24 @@
+{# Macros reutilizables para formularios y elementos visuales #}
+
+{# Un campo de Flask-WTF con su etiqueta y errores. Uso: {{ campo(form.nombre, placeholder="...") }} #}
+{% macro campo(f, ayuda=None) %}
+<div class="campo{% if f.errors %} con-error{% endif %}">
+  {{ f.label }}
+  {{ f(**kwargs) }}
+  {% for e in f.errors %}<div class="error">{{ e }}</div>{% endfor %}
+  {% if ayuda %}<div class="ayuda">{{ ayuda }}</div>{% endif %}
+</div>
+{% endmacro %}
+
+{# Barra de progreso. porcentaje: 0-100 #}
+{% macro barra(porcentaje) %}
+<div class="progreso{% if porcentaje >= 100 %} ok{% endif %}" role="progressbar"
+     aria-valuenow="{{ porcentaje }}" aria-valuemin="0" aria-valuemax="100">
+  <i style="width: {{ [porcentaje, 100]|min }}%"></i>
+</div>
+{% endmacro %}
+
+{# Avatar de OTRA persona (por ejemplo en la clasificación). cfg: diccionario del avatar #}
+{% macro avatar_de(cfg, clase="avatar-mini") %}
+<canvas class="avatar {{ clase }}" width="80" height="80" data-avatar='{{ cfg|tojson }}' data-recorte="busto"></canvas>
+{% endmacro %}

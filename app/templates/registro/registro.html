@@ -1,0 +1,26 @@
+{# Función 1: Registro de usuarios #}
+{% extends "base.html" %}
+{% from "components/campos.html" import campo %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block clase_main %}acceso{% endblock %}
+{% block contenido %}
+<div class="logo"><b>ACTIVATE <span>+</span> CHIMAL</b><small>MUÉVETE A TU RITMO</small></div>
+<h1 class="centrado">Crea tu cuenta</h1>
+<form method="post" class="tarjeta">
+  {{ form.hidden_tag() }}
+  {{ campo(form.nombre, autocomplete="given-name") }}
+  {{ campo(form.apellidos, autocomplete="family-name") }}
+  {{ campo(form.correo, type="email", autocomplete="email") }}
+  <div class="rejilla-3">
+    {{ campo(form.edad) }}
+    {{ campo(form.peso) }}
+    {{ campo(form.estatura) }}
+  </div>
+  {{ campo(form.frecuencia) }}
+  {{ campo(form.objetivo) }}
+  {{ campo(form.contrasena, autocomplete="new-password") }}
+  {{ campo(form.confirmar, autocomplete="new-password") }}
+  <button class="btn bloque" type="submit">Crear cuenta</button>
+</form>
+<p class="centrado suave">¿Ya tienes cuenta? <a href="/usuarios/login">Inicia sesión</a></p>
+{% endblock %}

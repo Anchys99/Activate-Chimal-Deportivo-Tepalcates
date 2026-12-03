@@ -1,0 +1,15 @@
+{# Panel del personal #}
+{% extends "base.html" %}
+{% block titulo %}Panel del personal{% endblock %}
+{% block contenido %}
+<h1>Panel del personal</h1>
+<p class="suave">Sesión: <b>{{ session.get('personal_usuario') }}</b> · {{ session.get('personal_rol') }}</p>
+<div class="rejilla-4">
+  <div class="tarjeta dato"><b>{{ conteo.publicada }}</b><small>publicadas</small></div>
+  <div class="tarjeta dato"><b>{{ conteo.borrador }}</b><small>borradores</small></div>
+  <div class="tarjeta dato"><b>{{ conteo.archivada }}</b><small>archivadas</small></div>
+  <div class="tarjeta dato"><b>{{ total_usuarios }}</b><small>usuarios</small></div>
+</div>
+<div class="tarjeta fila-entre"><span>Mensajes sin leer</span><a class="btn chico" href="/personal/mensajes">{{ sin_leer }}</a></div>
+<a class="btn bloque" href="/personal/novedades/nueva">Crear novedad</a>
+{% endblock %}

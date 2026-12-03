@@ -1,0 +1,68 @@
+{# Función 10: Estadísticas con regla de tres (automática) y calculadora manual #}
+{% extends "base.html" %}
+{% from "components/campos.html" import barra %}
+{% block titulo %}Estadísticas{% endblock %}
+{% block contenido %}
+<h1>Estadísticas</h1>
+<p class="suave">Últimos 7 días. Los porcentajes se calculan con <b>regla de tres</b>.</p>
+
+<div class="rejilla-4">
+  <div class="tarjeta dato"><b>{{ datos.racha }}</b><small>días de racha</small></div>
+  <div class="tarjeta dato"><b>{{ datos.total_min }}</b><small>minutos</small></div>
+  <div class="tarjeta dato"><b>{{ datos.calorias }}</b><small>kcal estimadas</small></div>
+  <div class="tarjeta dato"><b>{{ datos.distancia }}</b><small>km</small></div>
+</div>
+
+<h2>Meta semanal de actividad</h2>
+<div class="tarjeta">
+  <div class="fila-entre"><span>{{ datos.total_min }} de {{ datos.meta_min }} min</span><b>{{ datos.pct_min|round(1) }}%</b></div>
+  {{ barra(datos.pct_min) }}
+  <details style="margin-top:.6rem"><summary class="suave">Ver operación</summary><p class="suave">{{ datos.regla_min }}</p></details>
+  <p class="suave" style="margin:.5rem 0 0">La meta de 150 min semanales corresponde a la recomendación de la Secretaría de Salud <a class="ref" href="/informacion/prevencion#f2">[2]</a>.</p>
+</div>
+
+<h2>Por área deportiva</h2>
+<div class="tarjeta">
+  {% for a in datos.por_area %}
+  <div class="fila-progreso">
+    <div class="fila-entre"><span>{{ a.nombre }}</span><span>{{ a.minutos }} min · {{ a.porcentaje }}%</span></div>
+    {{ barra(a.porcentaje) }}
+    <details><summary class="suave" style="font-size:.8rem">Operación</summary><p class="suave" style="font-size:.82rem">{{ a.regla }}</p></details>
+  </div>
+  {% endfor %}
+  {% if not datos.total_min %}<p class="suave centrado">Registra actividades para ver tus áreas.</p>{% endif %}
+</div>
+
+<h2>Por disciplina</h2>
+<div class="tarjeta">
+  {% if datos.por_disciplina %}
+  <ul class="lista">
+    {% for d in datos.por_disciplina %}<li><span>{{ d.nombre }}<br><span class="suave">{{ d.sesiones }} sesión(es)</span></span><b>{{ d.minutos }} min</b></li>{% endfor %}
+  </ul>
+  {% else %}<p class="suave centrado">Sin disciplinas registradas esta semana.</p>{% endif %}
+</div>
+
+<h2>Pasos y reto</h2>
+<div class="tarjeta">
+  <div class="fila-progreso">
+    <div class="fila-entre"><span>Reto de hoy</span><span>{{ datos.pct_reto }}%</span></div>{{ barra(datos.pct_reto) }}
+  </div>
+  {% for d in datos.pasos_dias %}
+  <div class="fila-progreso">
+    <div class="fila-entre"><span>{{ d.fecha.strftime('%d/%m') }}</span><span>{{ d.pasos }} pasos · {{ d.porcentaje }}%</span></div>
+    {{ barra(d.porcentaje) }}
+  </div>
+  {% endfor %}
+</div>
+
+<h2>Calculadora manual de regla de tres</h2>
+<form id="calc-tres" class="tarjeta">
+  <p class="suave">Escribe la <b>meta</b> (equivale al 100 %) y el <b>valor</b> que quieres convertir en porcentaje.</p>
+  <div class="rejilla">
+    <div class="campo"><label for="calc-a">Meta (100 %)</label><input id="calc-a" name="a" type="number" step="any" min="0" placeholder="6000"></div>
+    <div class="campo"><label for="calc-c">Valor</label><input id="calc-c" name="c" type="number" step="any" min="0" placeholder="4500"></div>
+  </div>
+  <button class="btn" type="submit">Calcular</button>
+  <p id="calc-resultado" style="margin:.8rem 0 0;font-weight:650" aria-live="polite"></p>
+</form>
+{% endblock %}

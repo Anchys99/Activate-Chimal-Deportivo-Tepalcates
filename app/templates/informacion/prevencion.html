@@ -1,0 +1,82 @@
+{# Función 15: Prevención de adicciones. Contenido parafraseado de fuentes oficiales de la Secretaría de Salud #}
+{% extends "base.html" %}
+{% block titulo %}Prevención de adicciones{% endblock %}
+{% block contenido %}
+<h1>Prevención de adicciones</h1>
+
+<blockquote class="cita">
+  “{{ cita.texto }}”
+  <footer>{{ cita.autor }} <a class="ref" href="#f{{ cita.fuente }}">[{{ cita.fuente }}]</a></footer>
+</blockquote>
+
+<div class="tarjeta">
+  <h2 style="margin-top:0">¿Por qué importa?</h2>
+  <p>La adolescencia es la etapa en la que más aumenta el riesgo de probar alcohol, tabaco y otras drogas <a class="ref" href="#f1">[1]</a>.
+     Según la guía de la Secretaría de Salud, más del 17 % de estudiantes de secundaria y bachillerato ha probado alguna droga ilícita
+     y el inicio ocurre, en promedio, alrededor de los 13 años <a class="ref" href="#f1">[1]</a>.</p>
+</div>
+
+<div class="tarjeta">
+  <h2 style="margin-top:0">Del uso a la adicción</h2>
+  <p>La adicción es un proceso con tres etapas <a class="ref" href="#f1">[1]</a>:</p>
+  <ol>
+    <li><b>Uso:</b> se consume de vez en cuando, por curiosidad, diversión o presión del grupo.</li>
+    <li><b>Abuso:</b> el consumo aumenta y se vuelve un hábito. En menores de edad, cualquier uso se considera abuso.</li>
+    <li><b>Adicción:</b> el cuerpo y la mente dependen de la sustancia; puede haber tolerancia, abstinencia y sobredosis.</li>
+  </ol>
+  <p class="suave">La línea entre abuso y adicción es muy delgada y puede pasar inadvertida.</p>
+</div>
+
+<div class="tarjeta">
+  <h2 style="margin-top:0">Factores de riesgo y de protección</h2>
+  <p>Los factores de riesgo son situaciones personales, familiares o sociales que aumentan la posibilidad de consumir.
+     Entre los sociales se menciona que haya pocos espacios y poca promoción del deporte y la recreación en la comunidad <a class="ref" href="#f1">[1]</a>.</p>
+  <p>Lo que protege: autoestima alta, comunicación asertiva, tomar decisiones con información, manejar el enojo y el estrés,
+     y construir un proyecto de vida <a class="ref" href="#f1">[1]</a>.</p>
+</div>
+
+<div class="tarjeta">
+  <h2 style="margin-top:0">Cómo decir “no”</h2>
+  <p>La guía propone técnicas para rechazar una invitación sin perder la calma <a class="ref" href="#f1">[1]</a>:</p>
+  <ul>
+    <li><b>Disco rayado:</b> repetir tu respuesta con firmeza las veces necesarias.</li>
+    <li><b>Niebla:</b> dar una razón sencilla para no consumir.</li>
+    <li><b>Interrogación:</b> responder una crítica con una pregunta.</li>
+    <li><b>Tregua:</b> pactar que se respete tu decisión.</li>
+  </ul>
+</div>
+
+<div class="tarjeta beige">
+  <h2 style="margin-top:0">El deporte te protege</h2>
+  <p>Hacer deporte mejora cómo te sientes física y mentalmente, enseña disciplina y trabajo en equipo, y ayuda a liberar el estrés <a class="ref" href="#f1">[1]</a>.
+     La Secretaría de Salud recomienda al menos 150 minutos de actividad física moderada por semana <a class="ref" href="#f2">[2]</a>
+     y señala que moverse genera sensaciones de bienestar; sugiere practicar cinco días a la semana, de 45 a 60 minutos,
+     y revisar tu condición cardiovascular con un especialista antes de empezar <a class="ref" href="#f3">[3]</a>.</p>
+</div>
+
+<div class="tarjeta">
+  <h2 style="margin-top:0">Mitos y realidades</h2>
+  <ul class="lista" style="display:block">
+    <li style="display:block"><b>“Puedo dejarlo cuando quiera.”</b><br><span class="suave">Con drogas muy adictivas, como la cocaína o la heroína, puede ser difícil dejarlas incluso desde la primera vez <a class="ref" href="#f1">[1]</a>.</span></li>
+    <li style="display:block"><b>“Si es natural, no hace daño.”</b><br><span class="suave">La mariguana y el tabaco son plantas, pero contienen sustancias tóxicas que dañan pulmones y otros órganos <a class="ref" href="#f1">[1]</a>.</span></li>
+    <li style="display:block"><b>“Una sola vez no pasa nada.”</b><br><span class="suave">Desde la primera vez existen riesgos, como sobredosis, accidentes o crisis de pánico <a class="ref" href="#f1">[1]</a>.</span></li>
+  </ul>
+</div>
+
+<div class="tarjeta vino">
+  <h2 style="margin-top:0">¿Dónde pedir ayuda?</h2>
+  <p><b>Línea de la Vida: 800 911 2000</b> (sin costo, atención las 24 horas, los 365 días del año) <a class="ref" href="#f1" style="color:#e7b8a0">[1]</a><a class="ref" href="#f4" style="color:#e7b8a0">[4]</a>.</p>
+  <p>Centros de Integración Juvenil: <b>(55) 5212 1212</b> <a class="ref" href="#f5" style="color:#e7b8a0">[5]</a>.</p>
+  <p style="margin:0">También puedes hablar con un familiar, docente o persona de confianza: no estás solo(a).</p>
+</div>
+
+<h2>Fuentes consultadas</h2>
+<ol class="fuentes lista" style="display:block;padding-left:0">
+  {% for f in fuentes %}
+  <li id="f{{ f.id }}" style="display:block"><b>[{{ f.id }}]</b> {{ f.apa }}
+    {% if f.url %}<br><a href="{{ f.url }}" target="_blank" rel="noopener">{{ f.url }}</a>{% endif %}</li>
+  {% endfor %}
+</ol>
+<p class="suave">Las fuentes 1 a 5 son documentos o páginas oficiales del Gobierno de México (Secretaría de Salud y sus organismos).
+   Contenido parafraseado con fines educativos.</p>
+{% endblock %}

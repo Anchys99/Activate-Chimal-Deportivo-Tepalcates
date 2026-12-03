@@ -1,0 +1,21 @@
+{# Bandeja de mensajes recibidos desde Contacto #}
+{% extends "base.html" %}
+{% block titulo %}Mensajes{% endblock %}
+{% block contenido %}
+<h1>Mensajes recibidos</h1>
+{% for m in mensajes %}
+<div class="tarjeta {{ '' if m.leido else 'beige' }}">
+  <div class="fila-entre"><b>{{ m.asunto }}</b><span class="suave">{{ m.fecha.strftime('%d/%m/%Y %H:%M') }}</span></div>
+  <p class="suave" style="margin:.2rem 0">{{ m.nombre }} · <a href="mailto:{{ m.correo }}">{{ m.correo }}</a></p>
+  <p style="white-space:pre-line">{{ m.mensaje }}</p>
+  {% if not m.leido %}
+  <form method="post" action="/personal/mensajes/{{ m.id }}/leido">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn sec chico" type="submit">Marcar como leído</button>
+  </form>
+  {% endif %}
+</div>
+{% else %}
+<div class="tarjeta centrado"><p class="suave">No hay mensajes.</p></div>
+{% endfor %}
+{% endblock %}

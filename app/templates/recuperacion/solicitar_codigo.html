@@ -1,0 +1,24 @@
+{# Función 3, paso 1: pedir el código de verificación #}
+{% extends "base.html" %}
+{% from "components/campos.html" import campo %}
+{% block titulo %}Recuperar contraseña{% endblock %}
+{% block clase_main %}acceso{% endblock %}
+{% block contenido %}
+<h1 class="centrado">Recuperar contraseña</h1>
+<p class="suave centrado">Te enviaremos un código de 6 dígitos que caduca en 15 minutos.</p>
+{% if codigo_demo %}
+  {# Modo demostración: no hay correo configurado, se muestra el código #}
+  <div class="tarjeta beige centrado">
+    <p class="suave">Modo demostración (sin servidor de correo configurado)</p>
+    <h1 style="letter-spacing:.3em">{{ codigo_demo }}</h1>
+    <a class="btn" href="/usuarios/recuperar/verificar">Continuar</a>
+  </div>
+{% else %}
+<form method="post" class="tarjeta">
+  {{ form.hidden_tag() }}
+  {{ campo(form.correo, type="email") }}
+  <button class="btn bloque" type="submit">Enviar código</button>
+</form>
+{% endif %}
+<p class="centrado"><a href="/usuarios/login">Volver a iniciar sesión</a></p>
+{% endblock %}

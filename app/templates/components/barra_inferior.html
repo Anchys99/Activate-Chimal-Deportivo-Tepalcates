@@ -1,0 +1,9 @@
+{# Barra inferior (Función 18): Inicio, Reto diario, Deportes, Pasos y Mi rutina #}
+{% set ruta = request.path %}
+<nav class="nav-inferior" aria-label="Navegación principal">
+  <a href="/usuarios/" class="{{ 'activo' if ruta == '/usuarios/' }}"><svg class="icono"><use href="#i-casa"/></svg>Inicio</a>
+  <a href="/actividad/reto" class="{{ 'activo' if ruta.startswith('/actividad/reto') }}"><svg class="icono"><use href="#i-reto"/></svg>Reto diario</a>
+  <a href="/actividad/deportes" class="{{ 'activo' if ruta.startswith('/actividad/deportes') }}"><svg class="icono"><use href="#i-deportes"/></svg>Deportes</a>
+  <a href="/actividad/pasos" class="{{ 'activo' if ruta.startswith('/actividad/pasos') }}"><svg class="icono"><use href="#i-pasos"/></svg>Pasos</a>
+  <a href="/actividad/rutina" class="{{ 'activo' if ruta.startswith('/actividad/rutina') }}"><svg class="icono"><use href="#i-rutina"/></svg>Mi rutina</a>
+</nav>

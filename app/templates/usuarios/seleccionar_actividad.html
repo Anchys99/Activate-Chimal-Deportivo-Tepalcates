@@ -1,0 +1,17 @@
+{# Elegir qué actividad registrar, agrupada por área deportiva #}
+{% extends "base.html" %}
+{% block titulo %}Registrar actividad{% endblock %}
+{% block contenido %}
+<h1>¿Qué hiciste hoy?</h1>
+<p class="suave">Elige la actividad que quieres registrar.</p>
+{% for clave, area in areas.items() %}
+<div class="tarjeta">
+  <h3>{{ area.nombre }}</h3>
+  <div class="fila" style="margin-top:.5rem">
+    {% for nombre, datos in actividades.items() if datos[0] == clave %}
+      <a class="btn sec chico" href="{{ url_for('usuarios.actividad', actividad=nombre) }}">{{ nombre }}</a>
+    {% endfor %}
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

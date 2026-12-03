@@ -1,0 +1,15 @@
+{# Función 19: Acceso exclusivo para personal autorizado #}
+{% extends "base.html" %}
+{% from "components/campos.html" import campo %}
+{% block titulo %}Acceso del personal{% endblock %}
+{% block clase_main %}acceso{% endblock %}
+{% block contenido %}
+<div class="logo"><b>ACTIVATE <span>+</span> CHIMAL</b><small>ACCESO DEL PERSONAL</small></div>
+<form method="post" class="tarjeta">
+  {{ form.hidden_tag() }}
+  {{ campo(form.usuario, autocomplete="username") }}
+  {{ campo(form.contrasena, autocomplete="current-password") }}
+  <button class="btn bloque" type="submit">Entrar</button>
+</form>
+<p class="centrado"><a href="/usuarios/login">Ir al acceso de usuarios</a></p>
+{% endblock %}

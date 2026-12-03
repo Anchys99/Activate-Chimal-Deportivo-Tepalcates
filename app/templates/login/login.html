@@ -1,0 +1,18 @@
+{# Función 2: Inicio de sesión #}
+{% extends "base.html" %}
+{% from "components/campos.html" import campo %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block clase_main %}acceso{% endblock %}
+{% block contenido %}
+<div class="logo"><b>ACTIVATE <span>+</span> CHIMAL</b><small>MUÉVETE A TU RITMO</small></div>
+<h1 class="centrado">Bienvenido de nuevo</h1>
+<form method="post" class="tarjeta">
+  {{ form.hidden_tag() }}
+  {{ campo(form.correo, type="email", autocomplete="email") }}
+  {{ campo(form.contrasena, autocomplete="current-password") }}
+  <button class="btn bloque" type="submit">Entrar</button>
+</form>
+<p class="centrado"><a href="/usuarios/recuperar">¿Olvidaste tu contraseña?</a></p>
+<p class="centrado suave">¿Eres nuevo? <a href="/usuarios/registro">Crea tu cuenta</a></p>
+<p class="centrado suave" style="margin-top:2rem"><a href="/personal/login">Acceso del personal</a></p>
+{% endblock %}

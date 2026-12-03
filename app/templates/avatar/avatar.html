@@ -1,0 +1,28 @@
+{# Función 14: Personalización de avatar (capas de piel, cabello, ropa y calzado en <canvas>) #}
+{% extends "base.html" %}
+{% block titulo %}Mi avatar{% endblock %}
+{% block contenido %}
+<h1>Mi avatar</h1>
+<p class="suave">Personalízalo y guárdalo: te acompañará en toda la app y dirá “¡yei!” cuando registres un avance.</p>
+
+{# El JavaScript (avatar.js) construye los selectores a partir de estos datos #}
+<div id="editor-avatar"
+     data-opciones='{{ opciones|tojson }}'
+     data-actual='{{ actual|tojson }}'
+     data-guardar="{{ url_for('avatar.guardar') }}">
+  <canvas id="lienzo-avatar" class="avatar-editor" width="480" height="640"
+          aria-label="Vista previa de tu avatar"></canvas>
+
+  <div id="panel-opciones" class="tarjeta" style="margin-top:1rem"></div>
+
+  <div class="fila">
+    <button type="button" class="btn" id="btn-guardar-avatar">Guardar avatar</button>
+    <button type="button" class="btn sec" id="btn-yei-avatar">Probar “¡yei!”</button>
+  </div>
+  <div class="fila" style="margin-top:.6rem">
+    <button type="button" class="btn sec chico" id="btn-pdf-avatar">Descargar PDF</button>
+    <button type="button" class="btn sec chico" id="btn-png-avatar">Descargar imagen</button>
+  </div>
+  <p id="estado-avatar" class="suave" aria-live="polite"></p>
+</div>
+{% endblock %}

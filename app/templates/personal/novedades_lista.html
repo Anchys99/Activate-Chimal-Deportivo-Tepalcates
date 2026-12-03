@@ -1,0 +1,33 @@
+{# Funciones 20 y 21: administrar las novedades publicadas #}
+{% extends "base.html" %}
+{% block titulo %}Administrar novedades{% endblock %}
+{% block contenido %}
+<h1>Novedades deportivas</h1>
+<div class="fila" style="margin-bottom:1rem">
+  <a class="btn chico {{ '' if not estado else 'sec' }}" href="/personal/novedades">Todas</a>
+  {% for e in estados %}<a class="btn chico {{ '' if estado == e else 'sec' }}" href="/personal/novedades?estado={{ e }}">{{ e|capitalize }}</a>{% endfor %}
+</div>
+{% for n in novedades %}
+<div class="tarjeta">
+  <div class="fila-entre"><span class="etiqueta">{{ n.tipo }}</span><span class="etiqueta {{ 'ok' if n.estado == 'publicada' else 'alerta' if n.estado == 'archivada' }}">{{ n.estado }}</span></div>
+  <h3 style="margin-top:.5rem">{{ n.titulo }}</h3>
+  <p class="suave">{{ n.fecha_publicacion.strftime('%d/%m/%Y %H:%M') }}</p>
+  <div class="fila">
+    <a class="btn sec chico" href="/personal/novedades/{{ n.id }}/editar">Editar</a>
+    <form method="post" action="/personal/novedades/{{ n.id }}/estado" class="fila">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <select name="estado" class="entrada" style="width:auto;min-height:36px;padding:.3rem .6rem" aria-label="Estado">
+        {% for e in estados %}<option value="{{ e }}" {{ 'selected' if e == n.estado }}>{{ e|capitalize }}</option>{% endfor %}
+      </select>
+      <button class="btn chico" type="submit">Cambiar</button>
+    </form>
+    <form method="post" action="/personal/novedades/{{ n.id }}/eliminar" onsubmit="return confirm('¿Eliminar esta novedad?')">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn peligro chico" type="submit">Eliminar</button>
+    </form>
+  </div>
+</div>
+{% else %}
+<div class="tarjeta centrado"><p class="suave">No hay novedades.</p></div>
+{% endfor %}
+{% endblock %}

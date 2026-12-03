@@ -1,0 +1,25 @@
+{# Función 12: Consultar novedades deportivas (noticias, eventos, torneos y consejos) #}
+{% extends "base.html" %}
+{% block titulo %}Novedades deportivas{% endblock %}
+{% block contenido %}
+<h1>Novedades deportivas</h1>
+<div class="fila" style="margin-bottom:1rem">
+  <a class="btn chico {{ '' if not tipo else 'sec' }}" href="/novedades/">Todas</a>
+  {% for t in tipos %}<a class="btn chico {{ '' if tipo == t else 'sec' }}" href="/novedades/?tipo={{ t }}">{{ t|capitalize }}</a>{% endfor %}
+</div>
+{% for n in novedades %}
+<article class="tarjeta">
+  <div class="fila-entre"><span class="etiqueta">{{ n.tipo }}</span><span class="suave">{{ n.fecha_publicacion.strftime('%d/%m/%Y') }}</span></div>
+  <h3 style="margin-top:.5rem">{{ n.titulo }}</h3>
+  <p style="white-space:pre-line">{{ n.descripcion }}</p>
+  {% if n.fecha_evento or n.lugar %}
+  <p class="suave" style="margin:0">
+    {% if n.fecha_evento %}📅 {{ n.fecha_evento.strftime('%d/%m/%Y %H:%M') }}{% endif %}
+    {% if n.lugar %} · 📍 {{ n.lugar }}{% endif %}
+  </p>
+  {% endif %}
+</article>
+{% else %}
+<div class="tarjeta centrado"><p class="suave">Aún no hay novedades publicadas.</p></div>
+{% endfor %}
+{% endblock %}

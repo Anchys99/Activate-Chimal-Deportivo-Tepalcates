@@ -1,0 +1,32 @@
+{# Función 7: Retos diarios. Las repeticiones se acumulan hasta completar el 100 % #}
+{% extends "base.html" %}
+{% from "components/campos.html" import barra %}
+{% block titulo %}Reto diario{% endblock %}
+{% block contenido %}
+<h1>Reto diario</h1>
+<p class="suave">Objetivo: <b>{{ objetivo }}</b> · Grupo de edad: {{ grupo }} · {{ frecuencia }}</p>
+
+<div class="tarjeta">
+  <div class="fila-entre"><b>Avance del día</b><b>{{ porcentaje }}%</b></div>
+  {{ barra(porcentaje) }}
+  {% if porcentaje >= 100 %}<p class="centrado" style="margin:.8rem 0 0"><span class="etiqueta ok">¡Reto cumplido! 🎉</span></p>{% endif %}
+</div>
+
+{% for e in ejercicios %}
+<div class="tarjeta">
+  <div class="fila-entre">
+    <b>{{ e.nombre }}</b>
+    <span class="{{ 'etiqueta ok' if e.completo else 'etiqueta' }}">{{ e.hechas }} / {{ e.meta }}</span>
+  </div>
+  {{ barra((e.hechas * 100 / e.meta)|round|int) }}
+  {# Cada formulario suma repeticiones; data-avance activa el "¡yei!" #}
+  <form method="post" action="{{ url_for('actividad.sumar_reto') }}" class="en-linea" style="margin-top:.7rem" data-avance>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="ejercicio" value="{{ e.nombre }}">
+    <input class="entrada" type="number" name="cantidad" value="5" min="1" max="500" inputmode="numeric" required aria-label="Repeticiones de {{ e.nombre }}">
+    <button class="btn" type="submit">Sumar</button>
+  </form>
+</div>
+{% endfor %}
+<p><a href="/actividad/rutina">Ver mi rutina</a> · <a href="/actividad/objetivos">Cambiar objetivo</a></p>
+{% endblock %}

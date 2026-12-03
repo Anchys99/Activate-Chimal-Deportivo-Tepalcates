@@ -1,0 +1,22 @@
+{# Función 13: Clasificación de participantes (con sus avatares) #}
+{% extends "base.html" %}
+{% from "components/campos.html" import avatar_de %}
+{% block titulo %}Clasificación{% endblock %}
+{% block contenido %}
+<h1>Clasificación</h1>
+<p class="suave">Puntos = minutos de actividad + pasos ÷ 100 + repeticiones del reto ÷ 10.</p>
+<div class="tarjeta tabla-scroll">
+  <table class="tabla">
+    <thead><tr><th>#</th><th>Participante</th><th>Puntos</th><th>Min</th><th>Pasos</th><th>Rep.</th></tr></thead>
+    <tbody>
+      {% for f in filas %}
+      <tr class="{{ 'yo' if f.id == yo }}">
+        <td><span class="puesto {{ 'p' ~ f.lugar if f.lugar <= 3 }}">{{ f.lugar }}</span></td>
+        <td><div class="fila" style="flex-wrap:nowrap">{{ avatar_de(f.avatar) }}<span>{{ f.nombre }}</span></div></td>
+        <td><b>{{ f.puntos }}</b></td><td>{{ f.minutos }}</td><td>{{ f.pasos }}</td><td>{{ f.repeticiones }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

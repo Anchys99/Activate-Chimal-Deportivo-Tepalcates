@@ -1,26 +1,77 @@
-from flask import Flask, redirect
-from flask import Flask
+"""
+Fábrica de la aplicación Activate + Chimal ("Muévete a tu ritmo").
+
+create_app() construye la app de Flask, inicializa las extensiones,
+registra los blueprints (un módulo por área de la lista de funciones)
+y prepara los datos que todas las plantillas necesitan.
+"""
+import json
+
+from flask import Flask, redirect, render_template, session
+
 from .config import Config
-from .extensions import db, csrf
-from .usuarios.routes import usuarios
-from .novedades import novedades
-from .personal import personal
+from .extensions import db, migrate, csrf
+from .comandos import registrar_comandos
+
 
 def create_app():
+    """Crea y configura la aplicación Flask."""
     app = Flask(__name__)
-
     app.config.from_object(Config)
 
+    # --- Extensiones ---
     db.init_app(app)
+    migrate.init_app(app, db)   # habilita "flask db migrate / upgrade"
     csrf.init_app(app)
 
-    app.register_blueprint(usuarios)
+    # --- Blueprints (se importan aquí para evitar ciclos) ---
+    from .usuarios.routes import usuarios
+    from .actividad import actividad
+    from .estadisticas import estadisticas
+    from .comunidad import comunidad
+    from .novedades import novedades
+    from .avatar import avatar
+    from .informacion import informacion
+    from .personal import personal
 
+    for blueprint in (usuarios, actividad, estadisticas, comunidad,
+                      novedades, avatar, informacion, personal):
+        app.register_blueprint(blueprint)
 
+    # --- Página de inicio: lleva al panel del usuario o a novedades ---
     @app.route("/")
     def inicio():
+        if "usuario_id" in session:
+            return redirect("/usuarios/")
         return redirect("/novedades/")
-    app.register_blueprint(novedades)
-    app.register_blueprint(personal)
 
+    # --- Datos disponibles en TODAS las plantillas ---
+    @app.context_processor
+    def datos_globales():
+        """
+        Inyecta el avatar del usuario (para verlo fuera del editor, Función 14)
+        y la marca "yei" que activa la celebración tras registrar un avance.
+        """
+        from .avatar.opciones import cargar_configuracion
+        from .utilidades import usuario_actual
+
+        usuario = usuario_actual()
+        configuracion = cargar_configuracion(usuario.id if usuario else None)
+        return {
+            "usuario_sesion": usuario,
+            "avatar_json": json.dumps(configuracion),
+            "yei": session.pop("yei", False),   # se consume al mostrarse una vez
+        }
+
+    # --- Errores amigables ---
+    @app.errorhandler(404)
+    def no_encontrado(_error):
+        return render_template("errores/404.html"), 404
+
+    @app.errorhandler(500)
+    def error_interno(_error):
+        db.session.rollback()
+        return render_template("errores/500.html"), 500
+
+    registrar_comandos(app)
     return app

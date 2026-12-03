@@ -1,0 +1,22 @@
+{# Mi rutina: ejercicios del día según edad, objetivo y frecuencia #}
+{% extends "base.html" %}
+{% from "components/campos.html" import campo %}
+{% block titulo %}Mi rutina{% endblock %}
+{% block contenido %}
+<h1>Mi rutina</h1>
+<p class="suave">{{ usuario.nombre }} · Objetivo: <b>{{ objetivo }}</b> · Grupo de edad: {{ grupo }}</p>
+<div class="tarjeta">
+  <ul class="lista">
+    {% for e in ejercicios %}<li><span>{{ e.nombre }}</span><b>{{ e.repeticiones }} repeticiones</b></li>{% endfor %}
+  </ul>
+</div>
+<form method="post" class="tarjeta">
+  {{ form.hidden_tag() }}
+  {{ campo(form.frecuencia) }}
+  <button class="btn sec bloque" type="submit">Actualizar rutina</button>
+</form>
+<div class="fila">
+  <a class="btn" href="/actividad/reto">Ir al reto diario</a>
+  <a class="btn sec" href="/actividad/objetivos">Cambiar objetivo</a>
+</div>
+{% endblock %}

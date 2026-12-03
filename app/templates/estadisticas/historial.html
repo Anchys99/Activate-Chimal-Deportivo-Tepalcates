@@ -1,0 +1,23 @@
+{# Función 11: Historial de retos, actividades y pasos por fecha #}
+{% extends "base.html" %}
+{% block titulo %}Historial{% endblock %}
+{% block contenido %}
+<h1>Historial</h1>
+<p class="suave">Tus últimos 30 días: retos diarios, actividades y pasos.</p>
+{% for d in dias %}
+<div class="tarjeta">
+  <h3>{{ d.fecha.strftime('%d/%m/%Y') }}</h3>
+  <div class="fila" style="margin:.4rem 0">
+    <span class="etiqueta">Reto: {{ d.reto }} rep.</span>
+    <span class="etiqueta">Pasos: {{ d.pasos }}</span>
+  </div>
+  {% if d.actividades %}
+  <ul class="lista">
+    {% for a in d.actividades %}<li><span>{{ a.actividad }}{% if a.distancia %} · {{ a.distancia }} km{% endif %}</span><b>{{ a.tiempo }} min</b></li>{% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% else %}
+<div class="tarjeta centrado"><p class="suave">Todavía no hay registros. ¡Haz tu primer reto!</p><a class="btn" href="/actividad/reto">Ir al reto diario</a></div>
+{% endfor %}
+{% endblock %}

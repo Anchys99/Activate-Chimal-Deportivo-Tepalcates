@@ -1,0 +1,30 @@
+{# Función 9: Registro de pasos (meta 6,000). Incluye contador automático opcional #}
+{% extends "base.html" %}
+{% from "components/campos.html" import campo, barra %}
+{% block titulo %}Pasos{% endblock %}
+{% block contenido %}
+<h1>Registro de pasos</h1>
+<div class="tarjeta">
+  <div class="fila-entre"><b>{{ total }} pasos</b><span class="suave">Meta: {{ meta }}</span></div>
+  {{ barra(porcentaje) }}
+  <p class="suave" style="margin:.6rem 0 0">{{ porcentaje }}% de tu meta diaria</p>
+</div>
+
+<form method="post" class="tarjeta" data-avance>
+  {{ form.hidden_tag() }}
+  {{ campo(form.cantidad, min="1", max="100000", inputmode="numeric", placeholder="Ej. 1500") }}
+  <button class="btn bloque" type="submit">Registrar pasos</button>
+</form>
+
+{# Mejora futura 1: contador automático con el acelerómetro del celular #}
+<div class="tarjeta beige">
+  <h3>Contador automático (beta)</h3>
+  <p class="suave">Activa el sensor de movimiento de tu celular y camina con él en la mano o el bolsillo.</p>
+  <p style="font-size:2rem;font-weight:800;color:var(--vino);margin:.2rem 0"><span id="contador-valor">0</span> pasos</p>
+  <div class="fila">
+    <button type="button" class="btn sec chico" id="btn-contador">Activar contador</button>
+    <button type="button" class="btn chico" id="btn-guardar-contador">Guardar estos pasos</button>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/contador_pasos.js') }}"></script>{% endblock %}
