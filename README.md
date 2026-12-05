@@ -30,6 +30,14 @@ Copia tus fotos en `app/static/img/deportivo/` y `app/static/img/deportes/` con 
 `LEEME.txt` de cada carpeta (portada, áreas, un archivo por deporte). Mientras no existan, la app muestra un recuadro
 punteado con el nombre esperado; al agregarlas aparecen solas, sin cambiar código.
 
+## Usar Neon (PostgreSQL en la nube)
+1. Crea una cuenta en https://neon.com y un proyecto nuevo (elige la región más cercana).
+2. En el panel del proyecto pulsa **Connect** y copia la cadena de conexión (formato `postgresql://usuario:clave@ep-xxxx…neon.tech/neondb?sslmode=require`).
+   Para empezar usa la conexión **directa** (sin `-pooler` en el nombre del servidor): sirve para la app y para las migraciones.
+3. En local: pégala en tu `.env` como `DATABASE_URL=...` y ejecuta `python -m flask --app run db upgrade` y `python -m flask --app run sembrar-personal`.
+4. En Render: al crear el servicio (Blueprint) o en **Environment**, pega la misma cadena en la variable `DATABASE_URL`.
+5. Neon crea las tablas vacías: los datos de tu SQLite local **no** se copian automáticamente.
+
 ## Publicar en Render
 1. Sube el proyecto a GitHub (ver abajo).
 2. En Render: **New → Blueprint** y elige el repositorio. `render.yaml` crea el servicio web y la base PostgreSQL.

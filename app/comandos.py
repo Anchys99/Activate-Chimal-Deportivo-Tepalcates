@@ -39,6 +39,12 @@ def registrar_comandos(app):
         click.echo("¿Coincide la contraseña escrita?  " +
                    ("SÍ, coincide." if verificar_clave(usuario.contraseña, clave) else "NO coincide."))
 
+    @app.cli.command("probar-bd")
+    def probar_bd():
+        """Diagnóstico de la base de datos: conexión, SSL, tablas, migración y escritura de prueba."""
+        from .servicios.diagnostico import ejecutar
+        ejecutar(db.engine, click.echo)
+
     @app.cli.command("crear-personal")
     @click.argument("usuario")
     @click.option("--nombre", default="", help="Nombre completo")

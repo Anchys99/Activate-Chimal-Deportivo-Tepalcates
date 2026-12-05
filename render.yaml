@@ -1,27 +1,33 @@
 # Plano de despliegue para Render (https://render.com).
-# Crea un servicio web con Flask + una base de datos PostgreSQL gratuita.
+# La aplicación Flask se hospeda en Render y la base de datos PostgreSQL está en Neon (https://neon.com).
 services:
   - type: web
     name: activate-chimal
     runtime: python
     plan: free
-    # 1) instala dependencias  2) crea/actualiza tablas con Flask-Migrate
+    # 1) instala dependencias  2) crea/actualiza tablas con Flask-Migrate en Neon
     # 3) da de alta al personal autorizado (idempotente)
     buildCommand: >-
       pip install -r requirements.txt &&
-      flask --app run db upgrade &&
-      flask --app run sembrar-personal
+      python -m flask --app run db upgrade &&
+      python -m flask --app run sembrar-personal
     startCommand: gunicorn run:app
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.3
       - key: SECRET_KEY
         generateValue: true
+      # Cadena de conexión de Neon (botón "Connect" en el panel de Neon).
+      # sync: false = Render te la pide al crear el servicio; no se guarda en GitHub.
       - key: DATABASE_URL
-        fromDatabase:
-          name: activate-chimal-db
-          property: connectionString
+        sync: false
 
-databases:
-  - name: activate-chimal-db
-    plan: free
+# Para usar la base PostgreSQL de Render en lugar de Neon, cambia DATABASE_URL por:
+#   - key: DATABASE_URL
+#     fromDatabase:
+#       name: activate-chimal-db
+#       property: connectionString
+# y agrega al final:
+#   databases:
+#     - name: activate-chimal-db
+#       plan: free

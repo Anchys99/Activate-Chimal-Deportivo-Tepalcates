@@ -36,8 +36,10 @@ class Config:
         )
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    # Reconecta automáticamente si la conexión a la base se durmió.
-    SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
+    # Reconecta automáticamente si la conexión a la base se durmió. Neon (PostgreSQL en la nube)
+    # suspende el servidor tras un rato sin uso: se verifica cada conexión antes de usarla y se
+    # renuevan las conexiones cada 5 minutos.
+    SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True, "pool_recycle": 300}
 
     # Cookies de sesión más seguras.
     SESSION_COOKIE_HTTPONLY = True
