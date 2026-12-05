@@ -5,10 +5,10 @@ Las sesiones del personal son independientes de las de los usuarios.
 from functools import wraps
 
 from flask import redirect, session
-from werkzeug.security import check_password_hash
 
 from app.models import Personal
 from app.servicios import limite_intentos
+from app.servicios.claves import verificar_clave
 
 
 def personal_requerido(vista):
@@ -32,7 +32,7 @@ def iniciar_sesion(usuario, contrasena):
         return False, f"Demasiados intentos. Intenta de nuevo en {espera} min."
 
     miembro = Personal.query.filter_by(usuario=usuario.strip()).first()
-    if miembro and miembro.activo and check_password_hash(miembro.contrasena_hash, contrasena):
+    if miembro and miembro.activo and verificar_clave(miembro.contrasena_hash, contrasena):
         limite_intentos.limpiar(clave)
         session["personal_id"] = miembro.id
         session["personal_usuario"] = miembro.usuario

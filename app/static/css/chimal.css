@@ -1,19 +1,24 @@
 /* =====================================================================
    Activate + Chimal · Hoja de estilos "Chimal"
-   Paleta tomada de la identidad institucional y deportiva 
+   Paleta tomada de la identidad institucional y deportiva (sin colores
+   de instalaciones). Diseño minimalista, dinámico y adaptable:
+
+     · Celular   (< 768 px)    : barra superior + hamburguesa + barra inferior
+     · Tableta / laptop chica  : contenido más ancho + barra inferior flotante
+     · Laptop / computadora    : menú lateral fijo (≥ 1100 px) y rejillas amplias
    ===================================================================== */
 
-/* ---------- 1. Paleta y medidas ---------- */
+/* ---------- 1. Paleta y medidas (cámbialas aquí) ---------- */
 :root {
-
-  --guinda: #691C32;          
+  /* Colores de la imagen de identidad */
+  --guinda: #691C32;          /* identidad institucional */
   --guinda-oscuro: #4E1324;
   --dorado: #BC955C;          /* detalle */
-  --rojo: #CE1126;            
+  --rojo: #CE1126;            /* identidad deportiva */
   --blanco: #FFFFFF;
   --carbon: #1A1A1A;
 
-  /* Tonos derivados de la paleta */
+  /* Tonos derivados de la paleta (mezclas con blanco) */
   --guinda-claro: #8a2b47;
   --dorado-claro: #f1e4cd;
   --fondo: #f8f4ef;
@@ -22,6 +27,7 @@
   --suave: #6e6e6e;
   --ok: #2f6f4f;              /* verde solo para mensajes de éxito */
 
+  /* Nombres anteriores (las plantillas aún los usan en estilos en línea) */
   --vino: var(--guinda); --vino-claro: var(--guinda-claro); --vino-oscuro: var(--guinda-oscuro);
   --beige: var(--fondo-2); --crema: var(--fondo); --arena: var(--linea);
   --tinta: var(--carbon); --alerta: var(--rojo);
@@ -29,9 +35,9 @@
   --radio: 18px;
   --sombra: 0 8px 24px rgba(78, 19, 36, .10);
   --sombra-fuerte: 0 14px 34px rgba(78, 19, 36, .18);
-  --ancho: 720px;             
-  --barra: 64px;            
-  --lateral: 272px;          
+  --ancho: 720px;             /* ancho máximo del contenido en celular */
+  --barra: 64px;              /* alto de barras superior / inferior */
+  --lateral: 272px;           /* ancho del menú lateral en computadora */
 }
 
 /* ---------- 2. Base ---------- */
@@ -88,7 +94,7 @@ a:hover { color: var(--rojo); }
 .icono { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8;
          stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-/* ---------- 5. Menú lateral ---------- */
+/* ---------- 5. Menú lateral (hamburguesa en celular, fijo en computadora) ---------- */
 .velo { position: fixed; inset: 0; background: rgba(26, 26, 26, .5); backdrop-filter: blur(2px);
         z-index: 50; opacity: 0; pointer-events: none; transition: opacity .25s; }
 .velo.abierto { opacity: 1; pointer-events: auto; }
@@ -183,7 +189,7 @@ a.tarjeta:hover, .tarjeta.elevar:hover { transform: translateY(-3px); box-shadow
                     background: var(--fondo-2); color: var(--guinda); font: inherit; font-size: .8rem; font-weight: 700;
                     padding: .3rem .7rem; border-radius: 999px; }
 
-/* ---------- 9. Avisos---------- */
+/* ---------- 9. Avisos (flash) ---------- */
 .avisos { max-width: var(--ancho); margin: 0 auto; padding: .8rem 1rem 0; }
 .aviso { padding: .8rem 1rem; border-radius: 14px; margin-bottom: .5rem; font-weight: 550; border: 1px solid transparent;
          animation: bajar .35s ease both; }
@@ -209,7 +215,7 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .tabla td { padding: .65rem .55rem; border-top: 1px solid var(--fondo-2); }
 .tabla tr.yo td { background: var(--dorado-claro); font-weight: 700; }
 
-/* ---------- 12. Fotos ---------- */
+/* ---------- 12. Fotos (espacios para imágenes del deportivo y de los deportes) ---------- */
 .foto { --ratio: 4 / 3; position: relative; margin: 0 0 .8rem; border-radius: var(--radio); overflow: hidden;
         aspect-ratio: var(--ratio); background: var(--fondo-2); box-shadow: var(--sombra); }
 .foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
@@ -227,7 +233,7 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .foto-pie { position: absolute; left: 0; right: 0; bottom: 0; padding: .6rem .9rem; color: #fff; font-weight: 700;
             background: linear-gradient(0deg, rgba(78, 19, 36, .85), transparent); }
 
-/* ---------- 13. Avatar ---------- */
+/* ---------- 13. Avatar (visible fuera del editor) ---------- */
 canvas.avatar { display: block; }
 .avatar-mini { width: 42px; height: 42px; border-radius: 50%; background: var(--fondo-2); border: 2px solid var(--dorado); }
 .avatar-mediano { width: 66px; height: 66px; border-radius: 50%; background: var(--fondo-2); border: 3px solid var(--dorado); }

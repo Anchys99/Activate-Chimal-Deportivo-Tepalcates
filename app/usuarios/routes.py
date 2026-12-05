@@ -5,7 +5,6 @@ actividades físicas (Función 8). Base: código del manual integral del proyect
 from datetime import datetime
 
 from flask import Blueprint, flash, redirect, render_template, session
-from werkzeug.security import check_password_hash, generate_password_hash
 
 from app.actividad.deportes import ACTIVIDADES, AREAS, area_de, met_de, nombres_actividades
 from app.actividad.pasos import meta_pasos, pasos_de_hoy, porcentaje_meta
@@ -15,8 +14,9 @@ from app.informacion.fuentes import CITA
 from app.models import (Actividad, Avatar, CodigoRecuperacion, Novedad, Pasos,
                         ProgresoReto, Usuario)
 from app.servicios import limite_intentos
+from app.servicios.claves import preparar_clave, verificar_clave
 from app.servicios.correo import correo_configurado, enviar_codigo
-from app.utilidades import ahora, hoy, login_requerido, marcar_avance, usuario_actual
+from app.utilidades import ahora, avisar_csrf, hoy, login_requerido, marcar_avance, usuario_actual
 from .forms import (ActividadForm, EliminarCuentaForm, LoginForm, PerfilForm,
                     RecuperarForm, RegistroForm, VerificarForm)
 from .recuperacion import consumir_codigo, generar_codigo
@@ -120,7 +120,7 @@ def eliminar_cuenta():
     usuario = usuario_actual()
     form = EliminarCuentaForm()
     if form.validate_on_submit():
-        if not check_password_hash(usuario.contraseña, form.contrasena.data):
+        if not verificar_clave(usuario.contraseña, form.contrasena.data):
             form.contrasena.errors.append("Contraseña incorrecta.")
         else:
             for modelo in (Actividad, Pasos, ProgresoReto, Avatar, CodigoRecuperacion):
@@ -136,13 +136,13 @@ def eliminar_cuenta():
 # -------------------------------------------------- Registro y sesión
 @usuarios.route("/registro", methods=["GET", "POST"])
 def registro():
-    """Función 1: alta de usuarios. Las contraseñas se guardan con hash."""
+    """Función 1: alta de usuarios. La contraseña se guarda con hash (o tal cual en modo desarrollo)."""
     form = RegistroForm()
     if form.validate_on_submit():
         nuevo = Usuario(
             nombre=form.nombre.data.strip(), apellidos=form.apellidos.data.strip(),
             correo=form.correo.data.strip().lower(),
-            contraseña=generate_password_hash(form.contrasena.data),
+            contraseña=preparar_clave(form.contrasena.data),
             edad=form.edad.data, sexo=form.sexo.data, peso=form.peso.data, estatura=form.estatura.data,
             objetivo=form.objetivo.data, frecuencia=form.frecuencia.data)
         db.session.add(nuevo)
@@ -152,6 +152,7 @@ def registro():
         session["usuario_nombre"] = nuevo.nombre
         flash("¡Bienvenido! Personaliza tu avatar para empezar.", "ok")
         return redirect("/avatar/")
+    avisar_csrf(form)
     return render_template("registro/registro.html", form=form)
 
 
@@ -166,8 +167,9 @@ def login():
             flash(f"Demasiados intentos. Intenta de nuevo en {espera} min.", "error")
             return render_template("login/login.html", form=form)
 
-        usuario = Usuario.query.filter_by(correo=correo).first()
-        if usuario and check_password_hash(usuario.contraseña, form.contrasena.data):
+        # Búsqueda sin distinguir mayúsculas: también encuentra cuentas guardadas con otro formato
+        usuario = Usuario.query.filter(db.func.lower(Usuario.correo) == correo).first()
+        if usuario and verificar_clave(usuario.contraseña, form.contrasena.data):
             limite_intentos.limpiar("u:" + correo)
             session.clear()
             session["usuario_id"] = usuario.id
@@ -176,6 +178,7 @@ def login():
 
         limite_intentos.registrar_fallo("u:" + correo)
         flash("Correo o contraseña incorrectos.", "error")
+    avisar_csrf(form)
     return render_template("login/login.html", form=form)
 
 
@@ -195,7 +198,7 @@ def recuperar():
     codigo_demo = None
     if form.validate_on_submit():
         correo = form.correo.data.strip().lower()
-        usuario = Usuario.query.filter_by(correo=correo).first()
+        usuario = Usuario.query.filter(db.func.lower(Usuario.correo) == correo).first()
         if usuario:
             codigo = generar_codigo(usuario)
             enviado = enviar_codigo(correo, codigo)
@@ -205,6 +208,7 @@ def recuperar():
         if codigo_demo is None:
             flash("Si el correo está registrado, recibirás un código de 6 dígitos (caduca en 15 minutos).", "ok")
             return redirect("/usuarios/recuperar/verificar")
+    avisar_csrf(form)
     return render_template("recuperacion/solicitar_codigo.html", form=form, codigo_demo=codigo_demo)
 
 
@@ -217,11 +221,11 @@ def verificar_codigo():
     form = VerificarForm()
     if form.validate_on_submit():
         espera = limite_intentos.minutos_restantes("c:" + correo)
-        usuario = Usuario.query.filter_by(correo=correo).first()
+        usuario = Usuario.query.filter(db.func.lower(Usuario.correo) == correo).first()
         if espera:
             flash(f"Demasiados intentos. Espera {espera} min.", "error")
         elif usuario and consumir_codigo(usuario, form.codigo.data):
-            usuario.contraseña = generate_password_hash(form.contrasena.data)
+            usuario.contraseña = preparar_clave(form.contrasena.data)
             db.session.commit()
             limite_intentos.limpiar("c:" + correo)
             session.pop("recuperar_correo", None)
@@ -230,4 +234,5 @@ def verificar_codigo():
         else:
             limite_intentos.registrar_fallo("c:" + correo)
             flash("Código incorrecto o vencido.", "error")
+    avisar_csrf(form)
     return render_template("recuperacion/verificar_codigo.html", form=form)

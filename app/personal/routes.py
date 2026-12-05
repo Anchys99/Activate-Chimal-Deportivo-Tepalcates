@@ -6,6 +6,7 @@ from app.models import Mensaje, Usuario
 from . import novedades_admin as admin
 from . import personal
 from .acceso import cerrar_sesion, iniciar_sesion, personal_requerido
+from app.utilidades import avisar_csrf
 from .forms import LoginPersonalForm, NovedadForm
 
 
@@ -18,6 +19,7 @@ def login():
         if ok:
             return redirect("/personal/")
         flash(mensaje, "error")
+    avisar_csrf(form)
     return render_template("personal/login.html", form=form)
 
 

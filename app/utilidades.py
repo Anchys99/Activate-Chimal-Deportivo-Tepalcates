@@ -5,7 +5,7 @@ from datetime import datetime
 from functools import wraps
 from zoneinfo import ZoneInfo
 
-from flask import g, redirect, session
+from flask import flash, g, redirect, session
 
 # Zona horaria del proyecto (Chimalhuacán, Estado de México).
 ZONA = ZoneInfo("America/Mexico_City")
@@ -44,6 +44,16 @@ def login_requerido(vista):
             return redirect("/usuarios/login")
         return vista(*args, **kwargs)
     return envoltura
+
+
+def avisar_csrf(form):
+    """
+    Si el envío del formulario falló por el token de seguridad (campo oculto), lo avisa.
+    Antes el error era invisible y parecía que "no dejaba iniciar sesión" con datos correctos.
+    """
+    campo = getattr(form, "csrf_token", None)
+    if form.is_submitted() and campo is not None and campo.errors:
+        flash("La página de seguridad caducó o no se pudo verificar. Recarga la página e inténtalo de nuevo.", "error")
 
 
 def marcar_avance():

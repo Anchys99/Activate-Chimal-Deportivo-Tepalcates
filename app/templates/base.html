@@ -1,6 +1,7 @@
 {# =====================================================================
    Plantilla base de Activate + Chimal.
-  
+   Todas las páginas la extienden. Define: barra superior, menú
+   hamburguesa, barra inferior, avisos (flash) y scripts comunes.
    ===================================================================== #}
 {% set en_personal = request.blueprint == 'personal' %}
 {% set con_usuario = (usuario_sesion is not none) and (not en_personal) %}
@@ -44,6 +45,12 @@
   <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 </svg>
 
+{% if clave_en_claro %}
+<div style="background:#CE1126;color:#fff;text-align:center;font-size:.8rem;padding:.2rem .5rem;position:relative;z-index:70">
+  MODO DESARROLLO: las contraseñas se guardan sin cifrar. No usar con usuarios reales.
+</div>
+{% endif %}
+
 {# ---------- Barra superior ---------- #}
 <header class="barra-superior">
   {% if con_usuario %}
@@ -70,7 +77,7 @@
   {% include "components/menu_hamburguesa.html" %}
 {% endif %}
 
-{# ---------- Avisos  ---------- #}
+{# ---------- Avisos (mensajes flash) ---------- #}
 {% with mensajes = get_flashed_messages(with_categories=true) %}
   {% if mensajes %}
   <div class="avisos" role="status">

@@ -1,5 +1,10 @@
 /* =====================================================================
    Activate + Chimal · JavaScript general
+
+   1. Menú lateral (hamburguesa).
+   2. Avisos que se ocultan solos.
+   3. "¡Yei!": al registrar un avance el avatar celebra y dice "yei".
+   4. Calculadora manual de regla de tres (Estadísticas).
    ===================================================================== */
 (function () {
   "use strict";

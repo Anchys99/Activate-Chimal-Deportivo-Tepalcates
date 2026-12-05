@@ -39,6 +39,14 @@ def create_app():
                       novedades, avatar, informacion, personal):
         app.register_blueprint(blueprint)
 
+    # --- Base de datos de versiones anteriores: agrega columnas nuevas si faltan ---
+    from .servicios.esquema import asegurar_columnas
+    with app.app_context():
+        asegurar_columnas(db)
+
+    if app.config["CLAVE_EN_CLARO"]:
+        app.logger.warning("CLAVE_EN_CLARO activo: las contraseñas se guardan SIN cifrar (solo desarrollo).")
+
     # --- Página de inicio: lleva al panel del usuario o a novedades ---
     @app.route("/")
     def inicio():
@@ -62,6 +70,7 @@ def create_app():
             "usuario_sesion": usuario,
             "avatar_json": json.dumps(configuracion),
             "yei": session.pop("yei", False),   # se consume al mostrarse una vez
+            "clave_en_claro": app.config["CLAVE_EN_CLARO"],
         }
 
     # --- Imágenes opcionales (deportivo y deportes) ---
@@ -85,9 +94,15 @@ def create_app():
         return render_template("errores/404.html"), 404
 
     @app.errorhandler(500)
-    def error_interno(_error):
+    def error_interno(error):
+        """Error 500. Si la causa es la base de datos desactualizada, indica cómo arreglarla."""
+        from sqlalchemy.exc import OperationalError, ProgrammingError
         db.session.rollback()
-        return render_template("errores/500.html"), 500
+        original = getattr(error, "original_exception", None)
+        pista = None
+        if isinstance(original, (OperationalError, ProgrammingError)):
+            pista = "La base de datos parece desactualizada. Ejecuta: python -m flask --app run db upgrade"
+        return render_template("errores/500.html", pista=pista), 500
 
     registrar_comandos(app)
     return app

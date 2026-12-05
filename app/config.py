@@ -51,6 +51,10 @@ class Config:
     MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD")
     MAIL_REMITENTE = os.environ.get("MAIL_REMITENTE", MAIL_USERNAME)
 
+    # SOLO DESARROLLO: guarda la contraseña tal como se escribe (sin cifrar). Se ignora en Render.
+    # Actívalo con CLAVE_EN_CLARO=1 en el archivo .env. Ver app/servicios/claves.py.
+    CLAVE_EN_CLARO = os.environ.get("CLAVE_EN_CLARO", "0") == "1" and not os.environ.get("RENDER")
+
     # Parámetros de negocio del proyecto.
     META_PASOS_DIARIOS = 6000          # Función 9
     META_MINUTOS_SEMANALES = 150       # Recomendación de la Secretaría de Salud / OMS

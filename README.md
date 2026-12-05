@@ -19,6 +19,9 @@ python run.py                               # http://127.0.0.1:5000
 Mac/Linux: `source .venv/bin/activate` y `cp .env.example .env`.
 Si cambias `models.py`: `python -m flask --app run db migrate -m "descripcion"` y luego `... db upgrade`.
 
+**Contraseñas:** por seguridad se guardan cifradas (hash). Para desarrollo local, `CLAVE_EN_CLARO=1` en `.env` las guarda tal como se escriben
+(se ignora en Render y no debe usarse con usuarios reales). Las cuentas con hash siguen funcionando.
+
 **Comprobar una contraseña:** la base guarda solo el *hash* (nunca el texto escrito, por seguridad).
 Para verificar que una clave coincide: `python -m flask --app run probar-clave correo@ejemplo.com`.
 

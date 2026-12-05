@@ -5,10 +5,11 @@ Comandos de terminal (CLI de Flask).
     flask --app run crear-personal       -> crea una cuenta nueva pidiendo la contraseña
 """
 import click
-from werkzeug.security import check_password_hash, generate_password_hash
+from werkzeug.security import generate_password_hash
 
 from .extensions import db
 from .models import Personal, Usuario
+from .servicios.claves import PREFIJOS_HASH, verificar_clave
 from .servicios.semilla import sembrar
 
 
@@ -33,9 +34,10 @@ def registrar_comandos(app):
         if not usuario:
             click.echo("No existe un usuario con ese correo.")
             return
-        click.echo("Guardado en la base (hash): " + usuario.contraseña[:28] + "…")
+        es_hash = usuario.contraseña.startswith(PREFIJOS_HASH)
+        click.echo("Guardado en la base: " + (usuario.contraseña[:28] + "… (hash cifrado)" if es_hash else "texto sin cifrar (modo desarrollo)"))
         click.echo("¿Coincide la contraseña escrita?  " +
-                   ("SÍ, coincide." if check_password_hash(usuario.contraseña, clave) else "NO coincide."))
+                   ("SÍ, coincide." if verificar_clave(usuario.contraseña, clave) else "NO coincide."))
 
     @app.cli.command("crear-personal")
     @click.argument("usuario")

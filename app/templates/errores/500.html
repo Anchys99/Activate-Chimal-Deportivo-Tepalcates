@@ -1,9 +1,21 @@
-{% extends "base.html" %}
-{% block titulo %}Error{% endblock %}
-{% block contenido %}
-<div class="tarjeta centrado">
-  <h1>Algo salió mal</h1>
-  <p class="suave">Ocurrió un error inesperado. Intenta de nuevo en unos minutos.</p>
-  <a class="btn" href="/">Volver al inicio</a>
-</div>
-{% endblock %}
+{# Error 500. NO extiende base.html a propósito: si la falla viene de la base de datos,
+   la plantilla base (que consulta al usuario) volvería a fallar. #}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Error · Activate + Chimal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/chimal.css') }}">
+</head>
+<body>
+  <main class="acceso" style="padding-top:3rem">
+    <div class="tarjeta centrado">
+      <h1>Algo salió mal</h1>
+      <p class="suave">Ocurrió un error inesperado. Intenta de nuevo en unos minutos.</p>
+      {% if pista %}<p class="aviso error">{{ pista }}</p>{% endif %}
+      <a class="btn" href="/">Volver al inicio</a>
+    </div>
+  </main>
+</body>
+</html>
